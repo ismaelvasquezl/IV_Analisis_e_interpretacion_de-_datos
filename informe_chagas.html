@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enfermedad de Chagas en las Américas · Informe epidemiológico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+ :root{--navy:#1d4e89;--teal:#2a9d8f;--red:#c1440e;--ink:#1f2733;--dim:#5a6678;--line:#dce3ec;--bg:#f6f8fb;--card:#ffffff;}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif;line-height:1.6;font-size:16px}
+ .wrap{max-width:900px;margin:0 auto;padding:0 22px 70px}
+ header.inst{background:linear-gradient(120deg,#163b69,#1d4e89);color:#fff;padding:34px 0 26px;margin-bottom:4px}
+ header.inst .wrap{padding-bottom:0}
+ .kick{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:#bcd4ef;margin-bottom:10px}
+ header.inst h1{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 6px;line-height:1.2}
+ header.inst .sub{color:#d7e5f6;font-size:1rem}
+ .meta{margin-top:16px;font-size:.9rem;color:#cfe0f3;border-top:1px solid rgba(255,255,255,.25);padding-top:12px}
+ .meta b{color:#fff}
+ h2{font-family:'Source Serif 4',Georgia,serif;font-size:1.3rem;color:var(--navy);margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+ h3{font-size:1.02rem;color:var(--navy);margin:20px 0 6px}
+ p{margin:.5em 0}
+ a{color:var(--navy)}
+ .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+ .toc h2{margin:0 0 8px;border:none;font-size:1rem}
+ .toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:.92rem}
+ .toc a{text-decoration:none} .toc a:hover{text-decoration:underline}
+ .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+ ol.steps>li{margin-bottom:10px}
+ table{width:100%;border-collapse:collapse;font-size:.86rem;margin:10px 0;background:var(--card)}
+ caption{caption-side:top;text-align:left;font-size:.84rem;color:var(--dim);margin-bottom:6px;font-style:italic}
+ th,td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+ th{background:#eef3f9;color:var(--navy);font-weight:700}
+ td:first-child,th:first-child{font-weight:600}
+ tbody tr:nth-child(even){background:#fafcfe}
+ .figure{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px 6px;margin:16px 0}
+ .figure .cap{font-size:.82rem;color:var(--dim);padding:4px 10px 6px;font-style:italic}
+ svg{width:100%;height:auto;display:block}
+ .ct{font-family:'Source Serif 4',serif;font-size:16px;font-weight:700;fill:var(--ink)}
+ .cst{font-size:11px;fill:var(--dim)}
+ .axl{font-size:11px;fill:var(--dim)} .axt{font-size:12px;fill:var(--ink);font-weight:600}
+ .grid{stroke:#eef2f7;stroke-width:1} .axis{stroke:#9aa7b8;stroke-width:1.2}
+ .band{fill:rgba(29,78,137,.14);stroke:none}
+ .line1{fill:none;stroke:var(--navy);stroke-width:2.6} .dot1{fill:var(--navy)}
+ .lbl{font-size:11px;font-weight:700;fill:var(--navy)}
+ .l-inc{fill:none;stroke:var(--teal);stroke-width:2.4} .d-inc{fill:var(--teal)}
+ .l-prev{fill:none;stroke:var(--navy);stroke-width:2.4} .d-prev{fill:var(--navy)}
+ .l-mort{fill:none;stroke:var(--red);stroke-width:2.4} .d-mort{fill:var(--red)}
+ .leg{font-size:11.5px;fill:var(--ink)}
+ .keybox{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+ .kpi{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:12px 14px}
+ .kpi .n{font-size:1.35rem;font-weight:700;color:var(--navy)}
+ .kpi .l{font-size:.78rem;color:var(--dim)}
+ .note{background:#fff7ed;border:1px solid #f3d7b3;border-radius:10px;padding:12px 16px;font-size:.9rem;color:#7a5410;margin:12px 0}
+ ul.lim li,ul.conc li{margin-bottom:7px}
+ .wordcount{font-size:.82rem;color:var(--dim);font-style:italic;margin-top:8px}
+ .refs{font-size:.9rem} .refs p{padding-left:28px;text-indent:-28px;margin:.5em 0}
+ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:.8rem;color:var(--dim)}
+ @media(max-width:620px){.toc ol{columns:1}}
+</style>
+</head>
+<body>
+<header class="inst">
+ <div class="wrap">
+  <div class="kick">Escuela de Medicina — Departamento de Salud Pública</div>
+  <h1>Enfermedad de Chagas en la Región de las Américas: evolución de un indicador epidemiológico</h1>
+  <div class="sub">Tripanosomiasis americana · análisis de tendencia temporal, 2014–2023</div>
+  <div class="meta"><b>Estudiante:</b> Natalia Canales &nbsp;·&nbsp; <b>Fecha:</b> 18 de noviembre de 2026<br>
+  <b>Base del análisis:</b> archivos de datos proporcionados (estimaciones IHME — Global Burden of Disease 2023); se referencian además, cuando corresponde, los portales de la OMS (Global Health Observatory) y la OPS (Core Indicators).</div>
+ </div>
+</header>
+
+<main class="wrap">
+
+<nav class="toc">
+ <h2>Contenido</h2>
+ <ol>
+  <li><a href="#intro">Introducción</a></li>
+  <li><a href="#metodo">Metodología paso a paso</a></li>
+  <li><a href="#tabla">Tabla resumen de datos</a></li>
+  <li><a href="#grafico">Gráfico principal</a></li>
+  <li><a href="#interp">Interpretación del gráfico</a></li>
+  <li><a href="#comp">Análisis complementario</a></li>
+  <li><a href="#lim">Limitaciones</a></li>
+  <li><a href="#conc">Conclusiones</a></li>
+  <li><a href="#ref">Referencias</a></li>
+ </ol>
+</nav>
+
+<section id="intro">
+ <h2>1. Introducción</h2>
+ <p>La <b>enfermedad de Chagas</b> (tripanosomiasis americana), causada por el parásito <i>Trypanosoma cruzi</i>, es una de las enfermedades tropicales desatendidas de mayor impacto en las Américas. Predominantemente <b>crónica</b>, puede permanecer asintomática durante años y provocar, décadas después, daño cardíaco y digestivo. Su transmisión ocurre principalmente por vectores triatominos, pero también por vía transfusional, congénita y oral, lo que la convierte en un problema de salud pública con dimensiones vectoriales, hematológicas y materno-infantiles.</p>
+ <p>Para describir su magnitud se emplean tres indicadores complementarios: la <b>incidencia</b> (casos <i>nuevos</i> en un período, que refleja la transmisión activa), la <b>prevalencia</b> (personas que <i>viven</i> con la enfermedad en un momento dado, que refleja la carga acumulada) y la <b>mortalidad</b> (defunciones atribuidas, que refleja la severidad y la letalidad). En una enfermedad de curso crónico como el Chagas, la prevalencia es el indicador que mejor expresa la carga sostenida sobre los sistemas de salud.</p>
+ <p><b>Indicador seleccionado para el gráfico principal:</b> la <b>prevalencia expresada como tasa por 100.000 habitantes</b>. La elección se justifica porque (i) los archivos aportan la serie <b>completa 2014–2023</b> con intervalos de incertidumbre, (ii) la tasa permite comparar en el tiempo controlando el tamaño poblacional, y (iii) la prevalencia es el indicador más <b>relevante</b> para una enfermedad crónica como la estudiada. La incidencia y la mortalidad se abordan en el análisis complementario.</p>
+</section>
+
+<section id="metodo">
+ <h2>2. Informe del paso a paso y técnicas aplicadas</h2>
+ <ol class="steps">
+  <li><b>Revisión y exploración de los tres archivos.</b> Se abrieron los libros <i>INCIDENCIA…</i>, <i>MORTALIDAD GBD…</i> y <i>PREVALENCIA chagas gbd…</i> Cada uno contiene una sola hoja con datos de IHME-GBD 2023. Incidencia y prevalencia incluyen tres medidas (Número, Porcentaje y Tasa); mortalidad incluye dos (Número y Tasa).</li>
+  <li><b>Identificación de variables, unidades, años y nivel geográfico.</b> Variables: <code>measure_name</code>, <code>location_name</code>, <code>sex_name</code>, <code>age_name</code>, <code>cause_name</code>, <code>metric_name</code>, <code>year</code>, <code>val</code>, <code>upper</code>, <code>lower</code>. Todos los registros corresponden a <b>Región de las Américas</b>, <b>ambos sexos</b>, <b>todas las edades</b> y <b>Enfermedad de Chagas</b>. Período: <b>2014–2023</b> (10 años). Unidades: casos/muertes (Número), tasa por 100.000 habitantes (Tasa) y porcentaje relativo GBD (Porcentaje).</li>
+  <li><b>Verificación de la calidad de los datos.</b> La serie está completa para los diez años, sin celdas faltantes en las columnas de valor; cada estimación trae su intervalo de incertidumbre (<code>lower</code>–<code>upper</code>). No se observan duplicados reales (las primeras filas repiten los metadatos de encabezado del export GBD). La columna <b>Porcentaje</b> no coincide con la proporción poblacional (p. ej., prevalencia 2014: 1,32% frente a 1,26% implícito por la tasa), por lo que corresponde al "percent" interno de GBD y <b>no se utiliza como eje del análisis</b>; se reporta solo a título informativo.</li>
+  <li><b>Selección del indicador principal.</b> Se eligió <b>prevalencia (tasa por 100.000)</b> por disponibilidad (serie completa con IC), comparabilidad temporal (tasa ajustada por población) y relevancia (carga de una enfermedad crónica). No se mezclaron medidas de distinta unidad en un mismo eje.</li>
+  <li><b>Integración de indicadores sin mezclar unidades.</b> Para comparar incidencia, prevalencia y mortalidad —cuyas tasas tienen órdenes de magnitud muy distintos (≈34, ≈1.009 y ≈0,8 por 100.000)— se construyó un <b>índice de base 2014 = 100</b>, que expresa el cambio relativo de cada serie sin combinar unidades incompatibles.</li>
+  <li><b>Limpieza y transformación.</b> Se estandarizaron los nombres de columnas, se convirtió el valor de texto a número decimal, se filtró por medida (Número/Tasa) y se ordenaron los registros por año ascendente. No hubo imputación de valores nulos porque la serie estaba completa.</li>
+  <li><b>Cálculo de tendencias.</b> Para cada indicador se calculó la <b>variación absoluta</b> (valor final − inicial), la <b>variación relativa</b> (% respecto a 2014) y el <b>cambio anual promedio</b> (CAAP) como tasa de cambio geométrica a lo largo de los nueve intervalos anuales.</li>
+  <li><b>Construcción del gráfico.</b> Gráfico de <b>líneas</b> (evolución temporal continua), eje X = Año, eje Y = tasa por 100.000 habitantes iniciando en cero para no exagerar la pendiente, con <b>banda de incertidumbre</b> (IC 95%) sombreada y etiquetas en los valores inicial y final.</li>
+  <li><b>Interpretación epidemiológica</b> de la tendencia y del contraste número/tasa (secciones 5 y 6).</li>
+  <li><b>Limitaciones y referencias</b> (secciones 7 y 9), distinguiendo cambios reales de cambios en la estimación.</li>
+ </ol>
+</section>
+
+<section id="tabla">
+ <h2>3. Tabla resumen de datos (indicador principal)</h2>
+ <table>
+  <caption>Tabla 1. Prevalencia de enfermedad de Chagas, Región de las Américas, 2014–2023 (IHME-GBD 2023).</caption>
+  <thead><tr><th>Año</th><th>Número de casos</th><th>Tasa / 100.000</th><th>IC 95% de la tasa</th><th>Porcentaje (GBD)</th></tr></thead>
+  <tbody><tr><td>2014</td><td>12.191.856</td><td>1257.0</td><td>1126.7 – 1391.3</td><td>1.315</td></tr><tr><td>2015</td><td>12.080.427</td><td>1233.8</td><td>1103.5 – 1366.8</td><td>1.291</td></tr><tr><td>2016</td><td>11.861.277</td><td>1200.6</td><td>1075.5 – 1327.7</td><td>1.256</td></tr><tr><td>2017</td><td>11.516.259</td><td>1155.9</td><td>1036.5 – 1276.4</td><td>1.208</td></tr><tr><td>2018</td><td>11.122.295</td><td>1107.9</td><td>994.1 – 1223.2</td><td>1.158</td></tr><tr><td>2019</td><td>10.788.339</td><td>1067.4</td><td>958.2 – 1178.8</td><td>1.115</td></tr><tr><td>2020</td><td>10.585.215</td><td>1041.6</td><td>935.1 – 1151.4</td><td>1.086</td></tr><tr><td>2021</td><td>10.543.184</td><td>1033.3</td><td>927.0 – 1145.9</td><td>1.076</td></tr><tr><td>2022</td><td>10.531.024</td><td>1026.8</td><td>918.7 – 1141.9</td><td>1.067</td></tr><tr><td>2023</td><td>10.404.029</td><td>1009.2</td><td>901.9 – 1123.7</td><td>1.049</td></tr></tbody>
+ </table>
+ <p class="wordcount">Unidades: Número = casos prevalentes estimados; Tasa = casos por 100.000 habitantes; IC 95% = intervalo de incertidumbre de la tasa; Porcentaje = métrica "percent" de GBD (no equivale a la proporción poblacional). Fuente: archivo <i>PREVALENCIA chagas gbd…xlsx</i> (IHME-GBD 2023).</p>
+</section>
+
+<section id="grafico">
+ <h2>4. Gráfico principal</h2>
+ <div class="figure">
+  <svg viewBox="0 0 840 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prevalencia de Chagas en las Américas 2014-2023">
+<text x="420.0" y="26" text-anchor="middle" class="ct">Prevalencia estimada de enfermedad de Chagas</text>
+<text x="420.0" y="44" text-anchor="middle" class="cst">Región de las Américas, 2014–2023 (tasa por 100.000 habitantes, con IC 95%)</text>
+<line x1="92" y1="362.0" x2="812" y2="362.0" class="grid"/>
+<text x="82" y="366.0" text-anchor="end" class="axl">0</text>
+<line x1="92" y1="318.0" x2="812" y2="318.0" class="grid"/>
+<text x="82" y="322.0" text-anchor="end" class="axl">200</text>
+<line x1="92" y1="274.0" x2="812" y2="274.0" class="grid"/>
+<text x="82" y="278.0" text-anchor="end" class="axl">400</text>
+<line x1="92" y1="230.0" x2="812" y2="230.0" class="grid"/>
+<text x="82" y="234.0" text-anchor="end" class="axl">600</text>
+<line x1="92" y1="186.0" x2="812" y2="186.0" class="grid"/>
+<text x="82" y="190.0" text-anchor="end" class="axl">800</text>
+<line x1="92" y1="142.0" x2="812" y2="142.0" class="grid"/>
+<text x="82" y="146.0" text-anchor="end" class="axl">1.000</text>
+<line x1="92" y1="98.0" x2="812" y2="98.0" class="grid"/>
+<text x="82" y="102.0" text-anchor="end" class="axl">1.200</text>
+<line x1="92" y1="54.0" x2="812" y2="54.0" class="grid"/>
+<text x="82" y="58.0" text-anchor="end" class="axl">1.400</text>
+<text x="92.0" y="384.0" text-anchor="middle" class="axl">2014</text>
+<text x="172.0" y="384.0" text-anchor="middle" class="axl">2015</text>
+<text x="252.0" y="384.0" text-anchor="middle" class="axl">2016</text>
+<text x="332.0" y="384.0" text-anchor="middle" class="axl">2017</text>
+<text x="412.0" y="384.0" text-anchor="middle" class="axl">2018</text>
+<text x="492.0" y="384.0" text-anchor="middle" class="axl">2019</text>
+<text x="572.0" y="384.0" text-anchor="middle" class="axl">2020</text>
+<text x="652.0" y="384.0" text-anchor="middle" class="axl">2021</text>
+<text x="732.0" y="384.0" text-anchor="middle" class="axl">2022</text>
+<text x="812.0" y="384.0" text-anchor="middle" class="axl">2023</text>
+<path d="M92.0,55.9 L172.0,61.3 L252.0,69.9 L332.0,81.2 L412.0,92.9 L492.0,102.7 L572.0,108.7 L652.0,109.9 L732.0,110.8 L812.0,114.8 L812.0,163.6 L732.0,159.9 L652.0,158.1 L572.0,156.3 L492.0,151.2 L412.0,143.3 L332.0,134.0 L252.0,125.4 L172.0,119.2 L92.0,114.1 Z" class="band"/>
+<path d="M92.0,85.5 L172.0,90.6 L252.0,97.9 L332.0,107.7 L412.0,118.3 L492.0,127.2 L572.0,132.8 L652.0,134.7 L732.0,136.1 L812.0,140.0" class="line1"/>
+<circle cx="92.0" cy="85.5" r="3.4" class="dot1"/>
+<circle cx="172.0" cy="90.6" r="3.4" class="dot1"/>
+<circle cx="252.0" cy="97.9" r="3.4" class="dot1"/>
+<circle cx="332.0" cy="107.7" r="3.4" class="dot1"/>
+<circle cx="412.0" cy="118.3" r="3.4" class="dot1"/>
+<circle cx="492.0" cy="127.2" r="3.4" class="dot1"/>
+<circle cx="572.0" cy="132.8" r="3.4" class="dot1"/>
+<circle cx="652.0" cy="134.7" r="3.4" class="dot1"/>
+<circle cx="732.0" cy="136.1" r="3.4" class="dot1"/>
+<circle cx="812.0" cy="140.0" r="3.4" class="dot1"/>
+<text x="92.0" y="73.5" text-anchor="start" class="lbl">1.257</text>
+<text x="812.0" y="128.0" text-anchor="end" class="lbl">1.009</text>
+<text x="452.0" y="426" text-anchor="middle" class="axt">Año</text>
+<text x="22" y="208.0" text-anchor="middle" transform="rotate(-90 22 208.0)" class="axt">Prevalencia (casos por 100.000 hab.)</text>
+<line x1="92" y1="362" x2="812" y2="362" class="axis"/>
+<line x1="92" y1="54" x2="92" y2="362" class="axis"/>
+</svg>
+  <div class="cap">Figura 1. Tendencia de la prevalencia estimada (tasa por 100.000 hab.) de enfermedad de Chagas en la Región de las Américas, 2014–2023. Banda = intervalo de incertidumbre del 95%. Fuente: IHME-GBD 2023 (archivo entregado).</div>
+ </div>
+ <div class="keybox">
+  <div class="kpi"><div class="n">1.257,0 → 1.009,2</div><div class="l">Tasa / 100.000 (2014 → 2023)</div></div>
+  <div class="kpi"><div class="n">−19,7%</div><div class="l">Variación relativa de la tasa</div></div>
+  <div class="kpi"><div class="n">−2,4%</div><div class="l">Cambio anual promedio</div></div>
+  <div class="kpi"><div class="n">≈ 10,4 M</div><div class="l">Personas afectadas (2023)</div></div>
+ </div>
+</section>
+
+<section id="interp">
+ <h2>5. Interpretación del gráfico</h2>
+ <div class="card">
+  <p>Entre 2014 y 2023, la prevalencia estimada de enfermedad de Chagas en la Región de las Américas mostró una tendencia sostenidamente decreciente. La tasa descendió de 1.257,0 a 1.009,2 casos por 100.000 habitantes, una reducción absoluta de 247,8 puntos y una disminución relativa de 19,7% (cambio anual promedio de −2,4%). En números absolutos, los casos prevalentes bajaron de aproximadamente 12,19 a 10,40 millones de personas, cerca de 1,79 millones menos. El descenso fue continuo y sin repuntes, más pronunciado en el primer quinquenio (2014–2018) y con una desaceleración hacia el final del período (2020–2023), cuando la curva tiende a aplanarse. La caída de la tasa supera a la del número absoluto (19,7% frente a 14,7%), diferencia atribuible al crecimiento poblacional de la Región, que amortigua la reducción del conteo. Esta evolución es coherente con los avances regionales en control vectorial, tamizaje de bancos de sangre e interrupción de la transmisión en varios países, que disminuyen la incidencia de nuevas infecciones y, con rezago, la prevalencia acumulada de una enfermedad predominantemente crónica. No obstante, la persistencia de más de diez millones de personas afectadas muestra que el problema sigue siendo relevante. Cabe subrayar que estas cifras provienen de estimaciones modeladas (GBD 2023) y no de notificación directa, por lo que la tendencia observada puede reflejar tanto cambios epidemiológicos reales como ajustes en la metodología de estimación.</p>
+  <p class="wordcount">(Extensión: 225 palabras.)</p>
+ </div>
+</section>
+
+<section id="comp">
+ <h2>6. Análisis complementario</h2>
+ <p>Los tres indicadores disponibles descendieron en términos de tasa durante el período, pero con <b>magnitudes distintas</b>. Para compararlos sin mezclar unidades incompatibles se expresó cada tasa como índice de base 2014 = 100 (Figura 2).</p>
+ <div class="figure">
+  <svg viewBox="0 0 840 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparación indexada de indicadores de Chagas">
+<text x="420.0" y="26" text-anchor="middle" class="ct">Evolución comparada de los tres indicadores</text>
+<text x="420.0" y="44" text-anchor="middle" class="cst">Índice de la tasa por 100.000 hab. (2014 = 100) · Región de las Américas</text>
+<line x1="78" y1="362.0" x2="812" y2="362.0" class="grid"/>
+<text x="68" y="366.0" text-anchor="end" class="axl">70</text>
+<line x1="78" y1="313.9" x2="812" y2="313.9" class="grid"/>
+<text x="68" y="317.9" text-anchor="end" class="axl">75</text>
+<line x1="78" y1="265.8" x2="812" y2="265.8" class="grid"/>
+<text x="68" y="269.8" text-anchor="end" class="axl">80</text>
+<line x1="78" y1="217.6" x2="812" y2="217.6" class="grid"/>
+<text x="68" y="221.6" text-anchor="end" class="axl">85</text>
+<line x1="78" y1="169.5" x2="812" y2="169.5" class="grid"/>
+<text x="68" y="173.5" text-anchor="end" class="axl">90</text>
+<line x1="78" y1="121.4" x2="812" y2="121.4" class="grid"/>
+<text x="68" y="125.4" text-anchor="end" class="axl">95</text>
+<line x1="78" y1="73.2" x2="812" y2="73.2" class="grid"/>
+<text x="68" y="77.2" text-anchor="end" class="axl">100</text>
+<text x="78.0" y="384.0" text-anchor="middle" class="axl">2014</text>
+<text x="159.6" y="384.0" text-anchor="middle" class="axl">2015</text>
+<text x="241.1" y="384.0" text-anchor="middle" class="axl">2016</text>
+<text x="322.7" y="384.0" text-anchor="middle" class="axl">2017</text>
+<text x="404.2" y="384.0" text-anchor="middle" class="axl">2018</text>
+<text x="485.8" y="384.0" text-anchor="middle" class="axl">2019</text>
+<text x="567.3" y="384.0" text-anchor="middle" class="axl">2020</text>
+<text x="648.9" y="384.0" text-anchor="middle" class="axl">2021</text>
+<text x="730.4" y="384.0" text-anchor="middle" class="axl">2022</text>
+<text x="812.0" y="384.0" text-anchor="middle" class="axl">2023</text>
+<path d="M78.0,73.2 L159.6,94.4 L241.1,122.3 L322.7,157.9 L404.2,195.5 L485.8,229.2 L567.3,253.2 L648.9,267.7 L730.4,280.2 L812.0,293.7" class="l-inc"/>
+<circle cx="78.0" cy="73.2" r="2.8" class="d-inc"/>
+<circle cx="159.6" cy="94.4" r="2.8" class="d-inc"/>
+<circle cx="241.1" cy="122.3" r="2.8" class="d-inc"/>
+<circle cx="322.7" cy="157.9" r="2.8" class="d-inc"/>
+<circle cx="404.2" cy="195.5" r="2.8" class="d-inc"/>
+<circle cx="485.8" cy="229.2" r="2.8" class="d-inc"/>
+<circle cx="567.3" cy="253.2" r="2.8" class="d-inc"/>
+<circle cx="648.9" cy="267.7" r="2.8" class="d-inc"/>
+<circle cx="730.4" cy="280.2" r="2.8" class="d-inc"/>
+<circle cx="812.0" cy="293.7" r="2.8" class="d-inc"/>
+<path d="M78.0,73.2 L159.6,91.5 L241.1,116.6 L322.7,150.2 L404.2,187.8 L485.8,218.6 L567.3,237.8 L648.9,244.6 L730.4,249.4 L812.0,262.9" class="l-prev"/>
+<circle cx="78.0" cy="73.2" r="2.8" class="d-prev"/>
+<circle cx="159.6" cy="91.5" r="2.8" class="d-prev"/>
+<circle cx="241.1" cy="116.6" r="2.8" class="d-prev"/>
+<circle cx="322.7" cy="150.2" r="2.8" class="d-prev"/>
+<circle cx="404.2" cy="187.8" r="2.8" class="d-prev"/>
+<circle cx="485.8" cy="218.6" r="2.8" class="d-prev"/>
+<circle cx="567.3" cy="237.8" r="2.8" class="d-prev"/>
+<circle cx="648.9" cy="244.6" r="2.8" class="d-prev"/>
+<circle cx="730.4" cy="249.4" r="2.8" class="d-prev"/>
+<circle cx="812.0" cy="262.9" r="2.8" class="d-prev"/>
+<path d="M78.0,73.2 L159.6,82.9 L241.1,87.7 L322.7,112.7 L404.2,143.5 L485.8,160.8 L567.3,191.6 L648.9,188.8 L730.4,178.2 L812.0,173.4" class="l-mort"/>
+<circle cx="78.0" cy="73.2" r="2.8" class="d-mort"/>
+<circle cx="159.6" cy="82.9" r="2.8" class="d-mort"/>
+<circle cx="241.1" cy="87.7" r="2.8" class="d-mort"/>
+<circle cx="322.7" cy="112.7" r="2.8" class="d-mort"/>
+<circle cx="404.2" cy="143.5" r="2.8" class="d-mort"/>
+<circle cx="485.8" cy="160.8" r="2.8" class="d-mort"/>
+<circle cx="567.3" cy="191.6" r="2.8" class="d-mort"/>
+<circle cx="648.9" cy="188.8" r="2.8" class="d-mort"/>
+<circle cx="730.4" cy="178.2" r="2.8" class="d-mort"/>
+<circle cx="812.0" cy="173.4" r="2.8" class="d-mort"/>
+<rect x="84" y="287" width="210" height="60" rx="6" fill="#ffffff" fill-opacity="0.82" stroke="#dce3ec"/>
+<line x1="92" y1="302" x2="114" y2="302" class="l-inc"/>
+<circle cx="103" cy="302" r="2.8" class="d-inc"/>
+<text x="120" y="306" class="leg">Incidencia (tasa) → 77.1</text>
+<line x1="92" y1="320" x2="114" y2="320" class="l-prev"/>
+<circle cx="103" cy="320" r="2.8" class="d-prev"/>
+<text x="120" y="324" class="leg">Prevalencia (tasa) → 80.3</text>
+<line x1="92" y1="338" x2="114" y2="338" class="l-mort"/>
+<circle cx="103" cy="338" r="2.8" class="d-mort"/>
+<text x="120" y="342" class="leg">Mortalidad (tasa) → 89.6</text>
+<text x="445.0" y="426" text-anchor="middle" class="axt">Año</text>
+<text x="20" y="208.0" text-anchor="middle" transform="rotate(-90 20 208.0)" class="axt">Índice (2014 = 100)</text>
+<line x1="78" y1="362" x2="812" y2="362" class="axis"/>
+<line x1="78" y1="54" x2="78" y2="362" class="axis"/>
+</svg>
+  <div class="cap">Figura 2. Evolución comparada (índice 2014 = 100) de las tasas de incidencia, prevalencia y mortalidad de Chagas, Región de las Américas, 2014–2023. Fuente: IHME-GBD 2023 (archivos entregados).</div>
+ </div>
+ <p>La <b>incidencia</b> fue el indicador que más cayó (índice 77,1 en 2023; −22,9%), seguida de la <b>prevalencia</b> (80,3; −19,7%) y, con el menor descenso, la <b>mortalidad</b> (89,6; −10,4%). Este patrón es coherente desde el punto de vista epidemiológico: la reducción de la transmisión disminuye primero los casos nuevos (incidencia), luego —con rezago— la carga acumulada (prevalencia), mientras que la mortalidad, ligada a las complicaciones crónicas de personas infectadas hace décadas, responde más lentamente e incluso muestra una leve <b>meseta o repunte</b> de su tasa desde 2020 (de 0,80 a 0,82 por 100.000).</p>
+ <h3>Número absoluto frente a tasa</h3>
+ <p>La distinción entre conteo y tasa es relevante: en prevalencia, el número cayó 14,7% mientras la tasa lo hizo 19,7%; en mortalidad, el número apenas descendió 4,8% (de ≈8.843 a ≈8.417 muertes) pese a una caída de 10,4% en la tasa. La diferencia se explica por el <b>crecimiento poblacional</b> de la Región (≈1.031 millones de habitantes implícitos en 2023): a igual tasa, una población mayor genera más casos, de modo que el conteo subestima la mejora relativa que sí capta la tasa.</p>
+ <table>
+  <caption>Tabla 2. Tasas por 100.000 e índice (2014 = 100) de los tres indicadores, Región de las Américas.</caption>
+  <thead><tr><th rowspan="2">Año</th><th colspan="2">Incidencia</th><th colspan="2">Prevalencia</th><th colspan="2">Mortalidad</th></tr>
+  <tr><th>Tasa</th><th>Índice</th><th>Tasa</th><th>Índice</th><th>Tasa</th><th>Índice</th></tr></thead>
+  <tbody><tr><td>2014</td><td>44.2</td><td>100.0</td><td>1257.0</td><td>100.0</td><td>0.912</td><td>100.0</td></tr><tr><td>2015</td><td>43.2</td><td>97.8</td><td>1233.8</td><td>98.1</td><td>0.903</td><td>99.0</td></tr><tr><td>2016</td><td>42.0</td><td>94.9</td><td>1200.6</td><td>95.5</td><td>0.898</td><td>98.5</td></tr><tr><td>2017</td><td>40.3</td><td>91.2</td><td>1155.9</td><td>92.0</td><td>0.875</td><td>95.9</td></tr><tr><td>2018</td><td>38.6</td><td>87.3</td><td>1107.9</td><td>88.1</td><td>0.845</td><td>92.7</td></tr><tr><td>2019</td><td>37.0</td><td>83.8</td><td>1067.4</td><td>84.9</td><td>0.829</td><td>90.9</td></tr><tr><td>2020</td><td>35.9</td><td>81.3</td><td>1041.6</td><td>82.9</td><td>0.800</td><td>87.7</td></tr><tr><td>2021</td><td>35.3</td><td>79.8</td><td>1033.3</td><td>82.2</td><td>0.803</td><td>88.0</td></tr><tr><td>2022</td><td>34.7</td><td>78.5</td><td>1026.8</td><td>81.7</td><td>0.813</td><td>89.1</td></tr><tr><td>2023</td><td>34.1</td><td>77.1</td><td>1009.2</td><td>80.3</td><td>0.817</td><td>89.6</td></tr></tbody>
+ </table>
+ <p><b>Implicancias.</b> El descenso conjunto sugiere avances en control vectorial y tamizaje transfusional, pero la elevada prevalencia residual (&gt;10 millones) y la mortalidad persistente subrayan la necesidad de sostener la vigilancia, ampliar el diagnóstico y el acceso a tratamiento antiparasitario, y reforzar la pesquisa de la transmisión congénita.</p>
+</section>
+
+<section id="lim">
+ <h2>7. Limitaciones</h2>
+ <ul class="lim">
+  <li><b>Datos modelados, no observados.</b> Las cifras provienen de estimaciones del GBD 2023 (IHME), que integran y modelan fuentes heterogéneas; no corresponden a notificación directa de casos y conllevan incertidumbre, reflejada en los intervalos reportados.</li>
+  <li><b>Revisiones metodológicas.</b> Cada ciclo del GBD puede reestimar años previos; parte de la tendencia podría deberse a cambios de modelo, definición de caso o insumos, y no solo a cambios epidemiológicos reales.</li>
+  <li><b>Agregación regional.</b> Los archivos entregan únicamente el agregado "Región de las Américas"; no permiten desagregar por país, por lo que se ocultan contrastes nacionales importantes (zonas endémicas vs. no endémicas).</li>
+  <li><b>Sin desagregación por sexo ni edad.</b> Todos los registros son "ambos sexos" y "todas las edades"; no es posible analizar grupos de riesgo específicos.</li>
+  <li><b>Ambigüedad de la métrica "Porcentaje".</b> No equivale a la proporción poblacional, por lo que se excluyó del análisis central.</li>
+  <li><b>Causalidad.</b> Al tratarse de datos descriptivos y agregados, las asociaciones con intervenciones de control son interpretativas y no permiten establecer relaciones causales.</li>
+ </ul>
+</section>
+
+<section id="conc">
+ <h2>8. Conclusiones</h2>
+ <ul class="conc">
+  <li>Entre 2014 y 2023, la <b>prevalencia</b> estimada de Chagas en las Américas disminuyó de 1.257,0 a 1.009,2 por 100.000 habitantes (<b>−19,7%</b>), con una caída continua y una desaceleración reciente.</li>
+  <li>La <b>incidencia</b> fue el indicador de mayor descenso (−22,9%) y la <b>mortalidad</b> el de menor (−10,4%), patrón coherente con una reducción de la transmisión que impacta primero los casos nuevos y más tardíamente la mortalidad crónica.</li>
+  <li>La <b>tasa</b> cayó más que el <b>número</b> absoluto en todos los indicadores, por el efecto del crecimiento poblacional: usar tasas evita subestimar la mejora.</li>
+  <li>Pese a la tendencia favorable, persisten <b>más de 10 millones</b> de personas afectadas y una mortalidad estable, por lo que Chagas sigue siendo un problema de salud pública prioritario en la Región.</li>
+  <li>Las conclusiones deben leerse con cautela por tratarse de <b>estimaciones modeladas</b> (GBD) agregadas a nivel regional.</li>
+ </ul>
+</section>
+
+<section id="ref">
+ <h2>9. Referencias</h2>
+ <div class="refs">
+  <p>Institute for Health Metrics and Evaluation. (2024). <i>Global Burden of Disease Study 2023 (GBD 2023): resultados de incidencia, prevalencia y mortalidad por enfermedad de Chagas, Región de las Américas</i> [conjunto de datos]. University of Washington. [Archivos entregados: <i>INCIDENCIA numero porcentaje y tasa.xlsx</i>; <i>MORTALIDAD GBD numero y tasa.xlsx</i>; <i>PREVALENCIA chagas gbd numero-tasa y porcentaje.xlsx</i>].</p>
+  <p>Organización Mundial de la Salud. (s. f.). <i>Global Health Observatory (GHO) data repository</i>. https://www.who.int/data/gho</p>
+  <p>Organización Panamericana de la Salud. (s. f.). <i>Core Indicators / Indicadores básicos de salud de las Américas</i>. https://www.paho.org/es/core-indicators</p>
+  <p>Organización Mundial de la Salud. (2023). <i>Chagas disease (American trypanosomiasis): fact sheet</i>. https://www.who.int/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)</p>
+ </div>
+</section>
+
+<footer>
+ Documento académico autónomo. Elaborado a partir de los archivos de datos entregados (IHME-GBD 2023). Las cifras citadas se extraen directamente de dichos archivos; no se incorporaron datos externos a los indicadores analizados.
+</footer>
+</main>
+</body>
+</html>

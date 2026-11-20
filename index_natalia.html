@@ -233,6 +233,7 @@ mark{background:rgba(34,211,238,.22);color:#fff;padding:1px 4px;border-radius:4p
     <a href="#m32">32 · Tarea 3 · Tabla 2</a>
     <a href="#m33">33 · Tarea 3 · Tabla 6</a>
     <a href="#m34" style="color:var(--cy)">34 · ¿Orden de la tabla 2×2?</a>
+    <a href="#m35" style="color:var(--cy)">35 · Leer datos tipo GBD</a>
     <a href="#glos">Glosario</a>
     <a href="formulario.html" style="color:var(--li)">📋 Fórmulas</a>
   </div>
@@ -3251,6 +3252,92 @@ OR si inviertes una columna:   0,41   (= 1 ÷ 2,43, chances de NO tenerla)</div>
   <div class="idea" style="border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.07)">
     <b style="color:var(--cy)">En una frase:</b> orienta la tabla como te resulte natural (tu instinto del outcome en columnas es correcto y es la convención). El <b>χ² da igual siempre</b>; en el <b>OR</b> solo cuida el <i>orden</i> para leerlo en la dirección de riesgo. Y conectar la tabla con el diseño del estudio, como hiciste, es pensar como investigadora. 👏
   </div>
+</section>
+
+<!-- ================= M35 LEER DATOS TIPO GBD (CAJA DE PREGUNTAS) ================= -->
+<section class="mod" id="m35" style="border-top:1px solid var(--cy);margin-top:60px">
+  <div style="text-align:center;padding:24px 0 2px">
+    <div class="kicker" style="color:var(--cy)">Caja de preguntas · sigue creciendo</div>
+  </div>
+  <div class="modhead" style="margin-top:10px">
+    <div class="modnum" style="background:linear-gradient(140deg,var(--cy),var(--vi))">35</div>
+    <div><h2>Cómo leer una base de datos epidemiológica (tipo GBD)</h2><div class="modtag" style="color:var(--cy)">De la planilla cruda a la frase que se entiende</div></div>
+  </div>
+
+  <div class="card escena">
+    <h3><span class="dot"></span>La escena</h3>
+    <p>Abres un archivo de la <b>OMS/OPS o del GBD (IHME)</b> para un informe de salud pública y te encuentras un muro de columnas: <code>measure_id</code>, <code>metric_name</code>, <code>val</code>, <code>upper</code>, <code>lower</code>… Parece otro idioma, pero en realidad son los mismos conceptos que ya dominas —número, tasa, estimador puntual, intervalo— solo que con nombres de base de datos.</p>
+  </div>
+
+  <div class="idea">
+    <b>La idea en una frase:</b> estas bases vienen en formato <b>"largo"</b> (una fila por cada combinación de características), y cada fila trae un <b>valor</b> con su <b>incertidumbre</b>. Con <b>tres distinciones</b> las lees sin miedo.
+  </div>
+
+  <h3 style="margin-top:26px">Las tres distinciones que lo resuelven todo</h3>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--vi);box-shadow:0 0 12px var(--vi)"></span>1 · <code>id</code> vs <code>name</code>: son lo mismo, dos veces</h3>
+    <p>Cada característica aparece como <b>código</b> (<code>location_id = 44564</code>, para la máquina) y como <b>etiqueta legible</b> (<code>location_name = Región de las Américas</code>, para ti). Al interpretar, <b>ignora los <code>id</code></b> y quédate con los <code>name</code>.</p>
+  </div>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--mg);box-shadow:0 0 12px var(--mg)"></span>2 · <code>measure</code> vs <code>metric</code>: la confusión más común</h3>
+    <p>Son dos cosas distintas y es clave separarlas:</p>
+    <ul class="neo">
+      <li><b>measure</b> = <i>qué</i> cuentas: el evento de salud (Muertes, Incidencia, Prevalencia).</li>
+      <li><b>metric</b> = <i>en qué unidad</i> lo expresas: Número, Tasa (por 100.000) o Porcentaje.</li>
+    </ul>
+    <p class="small">Es exactamente la distinción <b>número vs tasa</b> de los módulos 10 y 30: la misma mortalidad por Chagas aparece como <code>Muertes · Número</code> (≈8.843 defunciones) y como <code>Muertes · Tasa</code> (≈0,91 por 100.000). Mismo hecho, dos lenguajes. Nunca las mezcles en un mismo eje.</p>
+  </div>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--cy);box-shadow:0 0 12px var(--cy)"></span>3 · <code>val</code> + <code>upper/lower</code>: estimador puntual e intervalo</h3>
+    <p><code>val</code> es el <b>estimador puntual</b> (tu mejor número) y <code>upper</code>/<code>lower</code> son los límites del <b>intervalo del 95%</b> que lo acompaña —para no dar una cifra "pelada" (módulos 7 y 24)—.</p>
+    <p>Un matiz fino y muy bioestadístico: GBD lo llama <b>intervalo de incertidumbre (UI)</b>, no intervalo de confianza (IC). ¿Por qué? Un IC clásico nace de la <b>variabilidad de muestreo</b> de un estudio; el UI nace de la <b>incertidumbre de un modelo</b> (la mortalidad por Chagas no se cuenta directamente, se <i>estima</i> con datos imperfectos). <mark>Se lee igual</mark> —el rango plausible del valor verdadero— pero su origen es el modelo, no una muestra. Por eso en un informe se habla de "estimaciones modeladas".</p>
+  </div>
+
+  <h3 style="margin-top:28px">Tabla de columnas (base de mortalidad por Chagas, GBD)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Columna</th><th>Qué es</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td class="k">population_group_name</td><td>Subgrupo poblacional</td><td>Toda la población</td></tr>
+      <tr><td class="k">measure_name</td><td><b>Qué</b> evento se cuenta</td><td>Muertes</td></tr>
+      <tr><td class="k">location_name</td><td>Unidad geográfica</td><td>Región de las Américas</td></tr>
+      <tr><td class="k">sex_name</td><td>Sexo</td><td>Ambos</td></tr>
+      <tr><td class="k">age_name</td><td>Grupo etario</td><td>Todas las edades</td></tr>
+      <tr><td class="k">cause_name</td><td>Enfermedad/causa</td><td>Enfermedad de Chagas</td></tr>
+      <tr><td class="k">metric_name</td><td><b>Unidad</b>: Número / Tasa / Porcentaje</td><td>Número</td></tr>
+      <tr><td class="k">year</td><td>Año de la estimación</td><td>2014</td></tr>
+      <tr><td class="k">val</td><td>Estimación central (puntual)</td><td>8.843</td></tr>
+      <tr><td class="k">upper / lower</td><td>Límites del intervalo de incertidumbre 95%</td><td>9.447 / 8.172</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--li);box-shadow:0 0 12px var(--li)"></span>Leer una fila como una frase</h3>
+    <p class="small">Fila cruda (2014):</p>
+    <div class="calc">… Muertes … Región de las Américas … Ambos … Todas las edades …
+Chagas … Número … 2014 … val 8843 … upper 9447 … lower 8172</div>
+    <p>Se lee así:</p>
+    <p style="border-left:3px solid var(--li);padding-left:14px"><i>"En 2014, en la Región de las Américas, considerando ambos sexos y todas las edades, se estima que hubo <b>8.843 muertes</b> por enfermedad de Chagas (estimación central), con un intervalo de incertidumbre del 95% entre <b>8.172 y 9.447 muertes</b>."</i></p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--cy);box-shadow:0 0 12px var(--cy)"></span>El truco para leer el archivo completo</h3>
+    <p>Mira qué columnas <b>cambian</b> y cuáles están <b>fijas</b>:</p>
+    <ul class="neo">
+      <li><b>Fijas:</b> población, location, sexo, edad, causa → todo el archivo es "muertes por Chagas, Américas, ambos sexos, todas las edades".</li>
+      <li><b>Cambian:</b> <code>metric</code> (Número/Tasa), <code>year</code> (2014–2023) y sus <code>val/upper/lower</code>.</li>
+    </ul>
+    <p class="small">En el fondo, toda esa planilla es <b>una sola cosa</b>: la mortalidad por Chagas en las Américas, año a año, en dos unidades, cada una con su banda de incertidumbre. Una vez que lo ves así, deja de intimidar.</p>
+  </div>
+
+  <div class="card trampa">
+    <h3><span class="dot"></span>Trampa frecuente</h3>
+    <p>Confundir <code>measure</code> con <code>metric</code> y, sobre todo, leer un <b>Número</b> como si fuera una <b>Tasa</b>. "8.843 muertes" (número) y "0,91 por 100.000" (tasa) describen lo mismo pero no son intercambiables: el número sirve para dimensionar la carga total; la tasa, para comparar en el tiempo o entre lugares controlando el tamaño poblacional. Revisa siempre la columna <code>metric_name</code> antes de interpretar un valor.</p>
+  </div>
+
+  <details class="q">
+    <summary>Recupera: en una fila lees <code>metric_name = Tasa</code>, <code>val = 0,91</code>, <code>upper = 0,97</code>, <code>lower = 0,84</code>. ¿Cómo la interpretas?</summary>
+    <p>Es una <b>tasa</b>: se estima que hubo <b>0,91 muertes por cada 100.000 habitantes</b> (estimación puntual), con un intervalo de incertidumbre del 95% entre <b>0,84 y 0,97 por 100.000</b>. No son 0,91 muertes totales —eso sería la columna Número—; es una tasa poblacional, pensada para comparar en el tiempo o entre regiones.</p>
+  </details>
 </section>
 
 <!-- ================= GLOSARIO ================= -->

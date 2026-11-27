@@ -106,10 +106,10 @@ header.nav{
   font-family:var(--f-mono);font-size:13px;font-weight:600;color:#04181a;
   background:linear-gradient(135deg,var(--aqua),var(--verde));
 }
-.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links{display:flex;gap:2px;margin-left:auto}
 .nav-links a{
-  font-size:13.5px;color:var(--dim);padding:8px 13px;border-radius:8px;
-  transition:.18s;font-weight:500;
+  font-size:12.5px;color:var(--dim);padding:8px 10px;border-radius:8px;
+  transition:.18s;font-weight:500;white-space:nowrap;
 }
 .nav-links a:hover{color:var(--ink);background:var(--card)}
 .nav-tools{display:flex;align-items:center;gap:10px}
@@ -308,6 +308,7 @@ header.nav{
 .proj-live-bar a{font-size:12.5px;font-weight:600;color:var(--aqua);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
 .proj-live-bar a:hover{gap:8px}
 .proj-live iframe{display:block;width:100%;height:640px;border:0;background:#fff}
+.proj-note{font-size:12px;line-height:1.5;color:var(--faint);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 
 /* ============================ TRABAJOS (galería) ============================ */
 .works-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:28px}
@@ -412,7 +413,8 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px}
       <a href="#sobre">Sobre mí</a>
       <a href="#lineas">Líneas</a>
       <a href="#trabajos">Trabajos</a>
-      <a href="#proyecto">Proyecto</a>
+      <a href="#proyecto">ProgramAPS</a>
+      <a href="#distribox">DistriBox</a>
       <a href="#constelacion">Constelación</a>
       <a href="#informes">Informes</a>
       <a href="#evidencia">Evidencia</a>
@@ -566,6 +568,57 @@ footer{border-top:1px solid var(--line);padding:46px 0 60px}
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
       <iframe src="https://ismaelvasquezl.github.io/HTA_Matriz_Programacion_Tongoy_2026/" loading="lazy" title="Vista en vivo de ProgramAPS" referrerpolicy="no-referrer"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DISTRIBOX ===================== -->
+<section class="section" id="distribox" style="padding-top:30px">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <div class="eyebrow">Herramienta liberada · toda la APS de Chile</div>
+      <h2><em>DistriBox</em>: cuántas horas de box se pierden cuando nadie las cuenta.</h2>
+      <p>Gestiona la distribución diaria de los box clínicos y mide la capacidad instalada que se pierde cuando un espacio queda sin uso. Liberada de forma gratuita a toda la atención primaria del país por LinkedIn, y ya en uso en otros establecimientos.</p>
+    </div>
+
+    <div class="proj reveal">
+      <div class="proj-main">
+        <div class="proj-kpis">
+          <div class="pk"><div class="n">17</div><div class="l">box gestionados · semana completa</div></div>
+          <div class="pk"><div class="n">323,5</div><div class="l">horas-box leídas de la planilla real</div></div>
+          <div class="pk"><div class="n">83%</div><div class="l">tasa de recuperación de espacios</div></div>
+          <div class="pk"><div class="n">0</div><div class="l">datos clínicos o de pacientes</div></div>
+        </div>
+        <p class="proj-lead">La planilla dice quién <span class="em">debería</span> ocupar cada box; no registra lo que ocurre cada día. Cuando un profesional se ausenta, alguien decide en minutos quién usa ese espacio —y esa decisión no queda en ninguna parte—. Al cierre de mes nadie puede responder cuántas horas de box se perdieron, por qué ni con qué frecuencia se recuperaron. DistriBox parte de la propia planilla vigente, sin datos inventados, y pone esas cifras a la vista.</p>
+        <p class="proj-lead">En los primeros días de uso, de 323,5 horas-box programadas, <strong>81,3 quedaron sin profesional asignado y el equipo recuperó 67,3</strong> reasignando esos espacios: una recuperación del 83%. Importa el matiz: esas 81,3 horas no son ausentismo —incluyen licencias, pero también rondas rurales, capacitaciones, comisiones de servicio y reuniones técnicas—, actividad legítima que igual deja el box vacío y que igual hay que reubicar. Trabaja solo con espacios, horarios y dotación: no toca información de pacientes.</p>
+        <blockquote class="proj-quote">Ninguna de esas cifras era visible antes, no porque no se gestionaran, sino porque no se contaban.</blockquote>
+        <div class="proj-cta">
+          <a class="btn btn-pri" href="https://ismaelvasquezl.github.io/DistriBox/" target="_blank" rel="noopener">Abrir la herramienta
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="btn btn-ghost" href="https://ismaelvasquezl.github.io/DistriBox/presentacion.html" target="_blank" rel="noopener">Ver la presentación</a>
+          <a class="btn btn-ghost" href="https://lnkd.in/p/dtdq72Kr" target="_blank" rel="noopener">Publicación en LinkedIn</a>
+        </div>
+      </div>
+      <aside class="proj-side">
+        <h4>Qué incluye</h4>
+        <ul class="proj-list">
+          <li><a href="https://ismaelvasquezl.github.io/DistriBox/" target="_blank" rel="noopener"><span class="t">La herramienta</span><span class="m">Aplicación · HTML offline</span></a></li>
+          <li><a href="https://ismaelvasquezl.github.io/DistriBox/presentacion.html" target="_blank" rel="noopener"><span class="t">La presentación</span><span class="m">El problema y la solución</span></a></li>
+          <li><a href="https://ismaelvasquezl.github.io/DistriBox/guia-de-uso.html" target="_blank" rel="noopener"><span class="t">Guía de uso</span><span class="m">Cómo cargar la jornada</span></a></li>
+          <li><a href="https://lnkd.in/p/dtdq72Kr" target="_blank" rel="noopener"><span class="t">Publicación en LinkedIn</span><span class="m">Liberada a toda la APS</span></a></li>
+        </ul>
+        <p class="proj-note">Archivo HTML que se abre con doble clic. Sin servidor, instalación ni costo; los datos permanecen en el equipo donde se usa.</p>
+      </aside>
+    </div>
+
+    <div class="proj-live reveal">
+      <div class="proj-live-bar">
+        <span class="dots"><i style="background:var(--rojo)"></i><i style="background:var(--ambar)"></i><i style="background:var(--verde)"></i></span>
+        <span class="url">ismaelvasquezl.github.io/DistriBox/presentacion.html</span>
+        <a href="https://ismaelvasquezl.github.io/DistriBox/" target="_blank" rel="noopener">Abrir herramienta
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+      <iframe src="https://ismaelvasquezl.github.io/DistriBox/presentacion.html" loading="lazy" title="Presentación en vivo de DistriBox" referrerpolicy="no-referrer"></iframe>
     </div>
   </div>
 </section>
@@ -785,6 +838,18 @@ const SM=B+'cesfam-tongoy-indicadores-salud/', AP=B+'Analisis_Prestaciones/',
       DI=B+'Dashboard_indicadores_CESFAM_Tongoy/', GEO=B+'GEOSALUD_Tongoy/',
       TX=B+'Analista_Tactivo_IV/', BOT=B+'botiquin-tongoy/';
 const WORKS=[
+ {ac:'verde',dom:'Salud',title:'Agendas del CCR — gestión de cupos',hl:'Inasistencia por disciplina, hora y box',
+  preview:SM+'dashboard_ccr_tongoy_2026.html',
+  desc:'Dashboard de gestión de la agenda del Centro Comunitario de Rehabilitación (Kinesiología y Terapia Ocupacional), enero–noviembre 2026. Cruza la inasistencia por disciplina, prestación, día y hora con la carga horaria frente a sus dos box, las sesiones por paciente y la anticipación de reserva, para rediseñar la agenda 2027 sobre capacidad recuperable.',
+  pieces:[['Dashboard',SM+'dashboard_ccr_tongoy_2026.html'],['Presentación',SM+'presentacion_ccr_tongoy.html']]},
+ {ac:'ambar',dom:'Salud',title:'Podología y bajo control cardiovascular',hl:'53,4% con diabetes vs 7,1% sin · brechas de cupo',
+  preview:DI+'informe_podologia_bccv_2026.html',
+  desc:'Informe exploratorio de la podología vinculada al control cardiovascular (ene–nov 2026; 1.454 personas bajo control, datos anonimizados). Revela que el cupo se asigna sobre todo por diabetes, que cerca de una de cada cuatro horas agendadas no termina en atención y que 179 personas con diabetes y control vencido nunca tuvieron hora.',
+  pieces:[['Informe',DI+'informe_podologia_bccv_2026.html']]},
+ {ac:'rojo',dom:'Salud',tag2:'Con Dra. Alarcón',title:'Protocolo Hospital Digital v3.2',hl:'Flujo pesquisa → ingreso → cierre, trazado al REM',
+  preview:SM+'protocolo_hd_v3.2.html',
+  desc:'Actualización del protocolo de Hospital Digital en trabajo conjunto con la Dra. Alarcón. Incorpora el flujo operativo local —pesquisa → morbilidad → ingreso → cierre—, la agenda de SOME, el contacto de la persona y el registro en hoja diaria (REM A01, A29 y A32), distinguiendo el control de otros problemas de salud del control cardiovascular. Acompañado de un flujo interactivo y el control de cambios v3.0 → v3.2.',
+  pieces:[['Protocolo v3.2',SM+'protocolo_hd_v3.2.html'],['Flujo interactivo',SM+'hd_flujo.html'],['Control de cambios',SM+'control_cambios_hd.html']]},
  {ac:'aqua',dom:'Salud',title:'Tablero REM de indicadores de salud',hl:'Doble lectura: técnica y «Explícame esto»',
   preview:SM+'dashboard_rem_CESFAM_Tongoy_2026.html',
   desc:'Reúne en una pantalla nueve programas y los tres dispositivos (CESFAM, posta y urgencia). Cada sección se lee de dos formas: un informe técnico para quien decide y un modo «Explícame esto» en lenguaje simple, para que todo el equipo entienda cómo su trabajo sostiene los resultados.',

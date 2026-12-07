@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Índice madre · Cuaderno de estudio</title>
 <meta name="claude:search" content="Índice madre o página de inicio de un cuaderno de estudio en español para terapia ocupacional y kinesiología. Enlaza dos áreas: bioestadística aplicada y políticas y sistemas de salud. Mismo estilo visual oscuro con fondo de red neuronal. Navegación entre módulos de estudio de Natalia.">
+<meta name="description" content="Índice madre del cuaderno de estudio de bioestadística y políticas de salud para terapia ocupacional y kinesiología. Punto de inicio con dos áreas enlazadas y el mapa de unidades.">
+<meta name="theme-color" content="#060911">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Índice madre · Cuaderno de estudio">
+<meta property="og:description" content="Dos áreas de estudio enlazadas: bioestadística aplicada y políticas y sistemas de salud.">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Índice madre · Cuaderno de estudio">
+<meta name="twitter:description" content="Bioestadística aplicada y políticas y sistemas de salud, para TO y kinesiología.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -25,6 +34,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:
 #neuro{position:fixed;inset:0;z-index:-1;opacity:.5}
 h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.2;margin:0 0 .5em;text-wrap:balance}
 a{color:var(--cy)}
+a:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:999px}
 .wrap{max-width:900px;margin:0 auto;padding:0 20px 70px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -62,10 +72,25 @@ h2.sec{font-size:1.4rem;color:#fff;margin:44px 0 14px;padding-top:24px;border-to
 .map .src{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
 .tag-new{color:var(--li)} .tag-ref{color:var(--am)} .tag-trans{color:var(--vi)}
 footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.84rem}
+.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--cy);color:#060911;padding:10px 16px;border-radius:0 0 10px 0;font-family:'Sora',sans-serif;font-weight:700;text-decoration:none}
+.skip:focus{left:0}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:80;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(11,17,32,.85);color:var(--cy);font-size:1.25rem;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(8px)}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{border-color:var(--cy)}
+@media print{
+  #neuro,#toTop,.skip{display:none!important}
+  html,body{background:#fff!important;color:#111!important}
+  body::before{display:none!important}
+  .area,.map,.btn{background:#fff!important;color:#111!important;border-color:#bbb!important;box-shadow:none!important}
+  a{color:#111!important}
+  header.hero h1{-webkit-text-fill-color:#111!important;color:#111!important;background:none!important}
+}
 </style>
 </head>
 <body>
-<canvas id="neuro"></canvas>
+<a href="#main" class="skip">Saltar al contenido</a>
+<canvas id="neuro" aria-hidden="true"></canvas>
+<button id="toTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
 
 <header class="hero">
   <div class="wrap" style="padding-bottom:0">
@@ -76,7 +101,7 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);text-al
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
 
   <div class="areas">
     <div class="area a1">
@@ -137,7 +162,7 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);text-al
 
 <script>
 (function(){
-  var c=document.getElementById('neuro'), x=c.getContext('2d'), N=[], reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var c=document.getElementById('neuro'), x=c.getContext('2d'), N=[], running=false, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function size(){c.width=innerWidth;c.height=innerHeight;} size(); addEventListener('resize',size);
   var COLS=['#22d3ee','#a78bfa','#f472b6'];
   for(var i=0;i<42;i++){N.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,c:COLS[i%3]});}
@@ -149,9 +174,19 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);text-al
     x.globalAlpha=.9;
     for(var k=0;k<N.length;k++){var p=N[k];x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill();
       if(!reduce){p.x+=p.vx;p.y+=p.vy; if(p.x<0||p.x>c.width)p.vx*=-1; if(p.y<0||p.y>c.height)p.vy*=-1;}}
-    x.globalAlpha=1; if(!reduce) requestAnimationFrame(draw);
+    x.globalAlpha=1; if(!reduce && !document.hidden) requestAnimationFrame(draw); else running=false;
   }
-  draw();
+  function start(){ if(!running){ running=true; draw(); } }
+  if(reduce){ draw(); } else { start(); }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden && !reduce) start(); });
+})();
+/* volver arriba */
+(function(){
+  var toTop=document.getElementById('toTop'); if(!toTop) return;
+  toTop.addEventListener('click',function(){ scrollTo({top:0,behavior:'smooth'}); });
+  var ticking=false;
+  function up(){ ticking=false; toTop.classList.toggle('show',(document.documentElement.scrollTop||document.body.scrollTop)>500); }
+  addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(up); } },{passive:true}); up();
 })();
 </script>
 </body>

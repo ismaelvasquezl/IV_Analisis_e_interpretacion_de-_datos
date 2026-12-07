@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Políticas y sistemas de salud</title>
 <meta name="claude:search" content="Cuaderno de estudio en español sobre políticas y sistemas de salud para terapia ocupacional y kinesiología. Analiza, traduce y resume artículos académicos sobre gobernanza, desempeño y clasificación de sistemas de salud. Incluye traducción bilingüe, hallazgos clave, analogías clínicas y tablas de conceptos. Mismo estilo visual oscuro del sitio de bioestadística de Natalia.">
+<meta name="description" content="Cuaderno de estudio en español sobre políticas y sistemas de salud para terapia ocupacional y kinesiología: gobernanza, evaluación del desempeño (HSPA), clasificación de sistemas, triángulo de reglas y clarificación de problemas, con traducción, hallazgos y conceptos.">
+<meta name="theme-color" content="#060911">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Políticas y sistemas de salud">
+<meta property="og:description" content="Análisis y traducción de cinco documentos sobre gobernanza y desempeño de los sistemas de salud, con analogías clínicas.">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Políticas y sistemas de salud">
+<meta name="twitter:description" content="Cinco documentos sobre gobernanza y desempeño de los sistemas de salud, con analogías para TO y kinesiología.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -31,6 +40,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;
 #neuro{position:fixed;inset:0;z-index:-1;opacity:.5}
 h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.2;margin:0 0 .5em;text-wrap:balance}
 a{color:var(--cy)}
+a:focus-visible,summary:focus-visible,details:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:6px}
 p{max-width:68ch}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -146,10 +156,27 @@ footer{margin-top:64px;padding:40px 0 60px;border-top:1px solid var(--line);text
 .niv .n1{color:var(--cy);border-color:rgba(34,211,238,.4)}
 .niv .n2{color:var(--am);border-color:rgba(251,191,36,.4)}
 .niv .n3{color:var(--vi);border-color:rgba(167,139,250,.4)}
+.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--cy);color:#060911;padding:10px 16px;border-radius:0 0 10px 0;font-family:'Sora',sans-serif;font-weight:700;text-decoration:none}
+.skip:focus{left:0}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:80;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(11,17,32,.85);color:var(--cy);font-size:1.25rem;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(8px)}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{border-color:var(--cy)}
+@media print{
+  #neuro,nav,#toTop,.skip{display:none!important}
+  html,body{background:#fff!important;color:#111!important}
+  body::before{display:none!important}
+  .card,.find,.bil,.bil .en,.idea,.trampa,.escena,.analog,details.q,table,th,td,.niv span{background:#fff!important;color:#111!important;border-color:#bbb!important;box-shadow:none!important}
+  .bil .en p{color:#333!important}
+  a{color:#111!important;text-decoration:underline}
+  header.hero h1{-webkit-text-fill-color:#111!important;color:#111!important;background:none!important}
+  section.mod{break-inside:avoid;page-break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<canvas id="neuro"></canvas>
+<a href="#ficha" class="skip">Saltar al contenido</a>
+<canvas id="neuro" aria-hidden="true"></canvas>
+<button id="toTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
 
 <header class="hero">
   <div class="wrap">
@@ -1325,7 +1352,7 @@ footer{margin-top:64px;padding:40px 0 60px;border-top:1px solid var(--line);text
 <script>
 /* Fondo de red neuronal — decorativo, respeta prefers-reduced-motion */
 (function(){
-  var c=document.getElementById('neuro'), x=c.getContext('2d'), N=[], raf, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var c=document.getElementById('neuro'), x=c.getContext('2d'), N=[], raf, running=false, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function size(){c.width=innerWidth;c.height=innerHeight;}
   size(); addEventListener('resize',size);
   var COLS=['#22d3ee','#a78bfa','#f472b6'];
@@ -1340,24 +1367,39 @@ footer{margin-top:64px;padding:40px 0 60px;border-top:1px solid var(--line);text
     for(var k=0;k<N.length;k++){var p=N[k];x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill();
       if(!reduce){p.x+=p.vx;p.y+=p.vy; if(p.x<0||p.x>c.width)p.vx*=-1; if(p.y<0||p.y>c.height)p.vy*=-1;}}
     x.globalAlpha=1;
-    if(!reduce) raf=requestAnimationFrame(draw);
+    if(!reduce && !document.hidden) raf=requestAnimationFrame(draw); else running=false;
   }
-  draw();
+  function start(){ if(!running){ running=true; draw(); } }
+  if(reduce){ draw(); } else { start(); }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden && !reduce) start(); });
 })();
-/* Barra de progreso + enlace activo */
+/* Barra de progreso + enlace activo (rAF, sin saltos de scroll) */
 (function(){
   var prog=document.getElementById('prog'), navs=document.getElementById('navs');
   var links=[].slice.call(navs.querySelectorAll('a'));
   var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
-  function onscroll(){
+  var toTop=document.getElementById('toTop');
+  if(toTop) toTop.addEventListener('click',function(){ scrollTo({top:0,behavior:'smooth'}); });
+  var ticking=false, lastIdx=-1;
+  function update(){
+    ticking=false;
     var h=document.documentElement, st=h.scrollTop||document.body.scrollTop;
     var max=h.scrollHeight-h.clientHeight; prog.style.width=(max>0?(st/max*100):0)+'%';
+    if(toTop) toTop.classList.toggle('show', st>700);
     var idx=0;
-    for(var i=0;i<targets.length;i++){if(targets[i]&&targets[i].getBoundingClientRect().top<120)idx=i;}
-    links.forEach(function(a,i){a.classList.toggle('on',i===idx);});
-    var on=links[idx]; if(on) on.scrollIntoView({block:'nearest',inline:'nearest'});
+    for(var i=0;i<targets.length;i++){ if(targets[i]&&targets[i].getBoundingClientRect().top<120) idx=i; }
+    if(idx!==lastIdx){
+      for(var j=0;j<links.length;j++){ links[j].classList.toggle('on', j===idx); }
+      var on=links[idx];
+      /* mantener visible el enlace activo moviendo SOLO el nav en horizontal, nunca la página */
+      if(on && navs.scrollWidth>navs.clientWidth){
+        navs.scrollTo({left:on.offsetLeft-navs.clientWidth/2+on.offsetWidth/2, behavior:'smooth'});
+      }
+      lastIdx=idx;
+    }
   }
-  addEventListener('scroll',onscroll,{passive:true}); onscroll();
+  function onscroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+  addEventListener('scroll',onscroll,{passive:true}); update();
 })();
 </script>
 </body>

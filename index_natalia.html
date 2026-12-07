@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estadística para la práctica clínica · Guía visual</title>
+<meta name="description" content="Guía visual e interactiva de bioestadística para la práctica clínica, pensada para terapia ocupacional y kinesiología: descriptiva, probabilidad, intervalos, valor p, chi-cuadrado, OR/RR, curva ROC y regresión logística, con laboratorios y ejemplos de rehabilitación.">
+<meta name="theme-color" content="#060911">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Estadística para la práctica clínica · Guía visual">
+<meta property="og:description" content="Bioestadística aplicada a rehabilitación, con módulos interactivos. Hecha para estudiar paso a paso.">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Estadística para la práctica clínica · Guía visual">
+<meta name="twitter:description" content="Bioestadística aplicada a rehabilitación, con módulos interactivos y ejemplos de rehabilitación.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -151,10 +160,29 @@ ul.neo li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;heig
 .small{font-size:.86rem;color:var(--dim)}
 footer{margin-top:70px;padding:40px 0 60px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.85rem}
 mark{background:rgba(34,211,238,.22);color:#fff;padding:1px 4px;border-radius:4px}
+/* --- mejoras: accesibilidad, rendimiento y foco --- */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--cy);color:#060911;padding:10px 16px;border-radius:0 0 10px 0;font-family:'Sora',sans-serif;font-weight:700;text-decoration:none}
+.skip:focus{left:0}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:80;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(11,17,32,.85);color:var(--cy);font-size:1.25rem;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(8px)}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{border-color:var(--cy)}
+@media print{
+  #neuro,nav,#toTop,.skip{display:none!important}
+  html,body{background:#fff!important;color:#111!important}
+  body::before{display:none!important}
+  .card,.lab,.idea,.trampa,.excel,.escena,details.q,.calc,.formula,.out div,.ctrl input,.ctrl select,table,th,td{background:#fff!important;color:#111!important;border-color:#bbb!important;box-shadow:none!important}
+  a{color:#111!important;text-decoration:underline}
+  header.hero h1{-webkit-text-fill-color:#111!important;color:#111!important;background:none!important}
+  section.mod{break-inside:avoid;page-break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<canvas id="neuro"></canvas>
+<a href="#inicio" class="skip">Saltar al contenido</a>
+<canvas id="neuro" aria-hidden="true"></canvas>
+<button id="toTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
 
 <header class="hero">
   <div class="wrap">
@@ -3443,36 +3471,46 @@ Chagas … Número … 2014 … val 8843 … upper 9447 … lower 8172</div>
 /* ---------- fondo neuronal ---------- */
 (function(){
   const c=document.getElementById('neuro'),x=c.getContext('2d');
-  let w,h,N=[];
+  let w,h,N=[],running=false;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function size(){w=c.width=innerWidth;h=c.height=innerHeight;}
   size();addEventListener('resize',size);
   const n = innerWidth<700?26:46;
   for(let i=0;i<n;i++)N.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.00022,vy:(Math.random()-.5)*.00022,r:Math.random()*1.6+.7});
-  function draw(){
+  function frame(){
     x.clearRect(0,0,w,h);
-    for(const p of N){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;}
+    if(!reduce)for(const p of N){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;}
     for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){
       const dx=(N[i].x-N[j].x)*w,dy=(N[i].y-N[j].y)*h,d=Math.hypot(dx,dy);
       if(d<150){x.strokeStyle='rgba(120,180,230,'+(.12*(1-d/150))+')';x.lineWidth=.7;
         x.beginPath();x.moveTo(N[i].x*w,N[i].y*h);x.lineTo(N[j].x*w,N[j].y*h);x.stroke();}
     }
     for(const p of N){x.fillStyle='rgba(120,200,235,.4)';x.beginPath();x.arc(p.x*w,p.y*h,p.r,0,7);x.fill();}
-    requestAnimationFrame(draw);
+    if(!reduce && !document.hidden){requestAnimationFrame(frame);}else{running=false;}
   }
-  draw();
+  function start(){if(!running){running=true;requestAnimationFrame(frame);}}
+  if(reduce){frame();}else{start();}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce)start();});
 })();
 
 /* ---------- barra de progreso + nav activa ---------- */
 (function(){
   const bar=document.getElementById('prog'),links=[...document.querySelectorAll('#navs a')];
+  const secs=[...document.querySelectorAll('section.mod')];
+  const toTop=document.getElementById('toTop');
+  if(toTop)toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+  let ticking=false;
   function up(){
+    ticking=false;
     const t=document.body.scrollHeight-innerHeight;
-    bar.style.width=Math.min(100,(scrollY/t)*100)+'%';
+    bar.style.width=Math.min(100,t>0?(scrollY/t)*100:0)+'%';
+    if(toTop)toTop.classList.toggle('show',scrollY>700);
     let cur=null;
-    document.querySelectorAll('section.mod').forEach(s=>{if(s.getBoundingClientRect().top<160)cur=s.id;});
+    for(const s of secs){if(s.getBoundingClientRect().top<160)cur=s.id;}
     links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
   }
-  addEventListener('scroll',up,{passive:true});up();
+  function onscroll(){if(!ticking){ticking=true;requestAnimationFrame(up);}}
+  addEventListener('scroll',onscroll,{passive:true});up();
 })();
 
 /* ---------- normal ---------- */

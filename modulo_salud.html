@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Políticas y sistemas de salud</title>
+<meta name="claude:search" content="Cuaderno de estudio en español sobre políticas y sistemas de salud para terapia ocupacional y kinesiología. Analiza, traduce y resume artículos académicos sobre gobernanza, desempeño y clasificación de sistemas de salud. Incluye traducción bilingüe, hallazgos clave, analogías clínicas y tablas de conceptos. Mismo estilo visual oscuro del sitio de bioestadística de Natalia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Mundo visual oscuro heredado del sitio de bioestadística (index.html): mismos tokens, fuentes y gramática de tarjetas. */
+:root{
+  --bg:#060911; --bg2:#0b1120; --panel:rgba(16,24,43,.72);
+  --line:rgba(120,160,220,.16); --txt:#dbe6f5; --dim:#8ea0bd;
+  --cy:#22d3ee; --vi:#a78bfa; --mg:#f472b6; --li:#a3e635; --am:#fbbf24;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:'Inter',system-ui,sans-serif;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:
+   radial-gradient(900px 600px at 12% -5%, rgba(34,211,238,.13), transparent 60%),
+   radial-gradient(800px 600px at 88% 8%, rgba(167,139,250,.13), transparent 60%),
+   radial-gradient(900px 700px at 50% 110%, rgba(244,114,182,.09), transparent 60%),
+   var(--bg)}
+#neuro{position:fixed;inset:0;z-index:-1;opacity:.5}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.2;margin:0 0 .5em;text-wrap:balance}
+a{color:var(--cy)}
+p{max-width:68ch}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* HERO */
+header.hero{padding:72px 0 44px;text-align:center;position:relative}
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--cy);margin-bottom:18px}
+header.hero h1{font-size:clamp(2.1rem,7vw,3.4rem);font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,#fff 10%,var(--cy) 45%,var(--vi) 80%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--dim);font-size:1.05rem;max-width:600px;margin:0 auto 24px}
+.dedic{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);
+  background:rgba(16,24,43,.6);padding:10px 18px;border-radius:999px;font-size:.88rem;color:var(--dim)}
+.dedic b{color:var(--txt);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.chip{font-size:.74rem;font-family:var(--mono);padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line);color:var(--dim);background:rgba(255,255,255,.02)}
+
+/* RUTA DE DOCUMENTOS */
+.track{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:28px auto 0;max-width:620px}
+.tdoc{font-size:.76rem;font-family:var(--mono);padding:7px 13px;border-radius:10px;border:1px solid var(--line);color:var(--dim);background:rgba(255,255,255,.02)}
+.tdoc.done{border-color:rgba(163,230,53,.4);color:var(--li);background:rgba(163,230,53,.06)}
+.tdoc.done::before{content:"✓ "}
+.tdoc.next::before{content:"◻ "}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(6,9,17,.82);border-bottom:1px solid var(--line)}
+.progress{height:2px;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg));width:0%;transition:width .15s}
+.navscroll{display:flex;gap:4px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.navscroll::-webkit-scrollbar{display:none}
+.navscroll a{white-space:nowrap;font-size:.78rem;color:var(--dim);text-decoration:none;
+  padding:6px 11px;border-radius:8px;border:1px solid transparent}
+.navscroll a:hover,.navscroll a.on{color:var(--txt);border-color:var(--line);background:rgba(255,255,255,.04)}
+
+/* MODULOS */
+section.mod{padding:54px 0 10px;border-top:1px solid var(--line);margin-top:36px}
+.modhead{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+.modnum{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:.95rem;color:#060911;
+  background:linear-gradient(140deg,var(--cy),var(--vi));box-shadow:0 0 28px rgba(34,211,238,.3)}
+.modhead h2{font-size:clamp(1.35rem,4.5vw,1.85rem);margin:0}
+.modtag{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vi);margin-top:5px}
+h3.sub{font-size:1.12rem;margin:34px 0 6px;color:#fff;display:flex;align-items:center;gap:10px}
+h3.sub .pin{font-family:var(--mono);font-size:.72rem;color:var(--cy);border:1px solid var(--line);border-radius:7px;padding:2px 8px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0}
+.card h4{font-size:1rem;margin:0 0 10px;display:flex;align-items:center;gap:9px}
+.card h4 .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.escena{border-left:3px solid var(--mg);background:linear-gradient(90deg,rgba(244,114,182,.09),transparent 70%)}
+.escena h4 .dot{background:var(--mg);box-shadow:0 0 12px var(--mg)}
+.idea{border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);border-radius:14px;padding:16px 20px;margin:18px 0;font-size:1.0rem}
+.idea b{color:var(--cy)}
+.trampa{border-left:3px solid var(--am);background:linear-gradient(90deg,rgba(251,191,36,.08),transparent 70%)}
+.trampa h4 .dot{background:var(--am);box-shadow:0 0 12px var(--am)}
+
+/* FICHA */
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:.93rem}
+.ficha dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.ficha dd{margin:0;color:var(--txt)}
+
+/* BLOQUE BILINGÜE */
+.bil{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+.bil .en,.bil .es{padding:14px 18px}
+.bil .en{background:#070c16;border-bottom:1px solid var(--line)}
+.bil .lab{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+.bil .en .lab{color:var(--dim)} .bil .es .lab{color:var(--cy)}
+.bil .en p{color:#9fb3cf;font-style:italic;margin:0;max-width:none}
+.bil .es p{margin:0;max-width:none}
+
+/* ANALOGIA TO/KINE */
+.analog{border-left:3px solid var(--vi);background:linear-gradient(90deg,rgba(167,139,250,.09),transparent 72%);
+  border-radius:0 14px 14px 0;padding:14px 20px;margin:18px 0}
+.analog .lab{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--vi);display:block;margin-bottom:6px}
+.analog p{margin:0}
+
+/* HALLAZGOS */
+.find{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.find .ftop{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.find .fnum{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:.8rem;color:#060911;background:linear-gradient(140deg,var(--li),var(--cy))}
+.find .fttl{font-family:'Sora';font-weight:600;font-size:1.02rem;color:#fff}
+.find dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.92rem}
+.find dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.find dd{margin:0}
+.find dd.ev{color:var(--dim);font-size:.86rem}
+.find .q{color:var(--vi);font-style:italic}
+
+/* TABLAS */
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:560px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid rgba(120,160,220,.1);vertical-align:top}
+th{background:rgba(255,255,255,.035);font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);position:sticky;top:0}
+tbody tr:hover{background:rgba(34,211,238,.06)}
+td.k{font-family:var(--mono);color:var(--cy);font-weight:700;white-space:nowrap}
+
+/* PREGUNTA DE REPASO */
+details.q{border:1px solid rgba(167,139,250,.35);background:rgba(167,139,250,.07);border-radius:14px;padding:14px 18px;margin:18px 0}
+details.q summary{cursor:pointer;font-weight:600;color:var(--vi);list-style:none;font-size:.95rem}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"◆ ";color:var(--vi)}
+details.q[open] summary{margin-bottom:10px}
+details.q p{margin:0;font-size:.94rem}
+
+ul.neo{list-style:none;padding:0;margin:14px 0}
+ul.neo li{position:relative;padding-left:24px;margin-bottom:9px;font-size:.96rem;max-width:68ch}
+ul.neo li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.small{font-size:.84rem;color:var(--dim)}
+mark{background:rgba(34,211,238,.22);color:#fff;padding:1px 4px;border-radius:4px}
+.src{font-size:.78rem;color:var(--dim);font-family:var(--mono);margin-top:4px}
+footer{margin-top:64px;padding:40px 0 60px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.85rem}
+.niv{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.niv span{font-size:.74rem;font-family:var(--mono);padding:5px 11px;border-radius:999px;border:1px solid var(--line)}
+.niv .n1{color:var(--cy);border-color:rgba(34,211,238,.4)}
+.niv .n2{color:var(--am);border-color:rgba(251,191,36,.4)}
+.niv .n3{color:var(--vi);border-color:rgba(167,139,250,.4)}
+</style>
+</head>
+<body>
+<canvas id="neuro"></canvas>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Políticas y Administración · Salud Pública</div>
+    <h1>Políticas y sistemas de salud</h1>
+    <p class="hero-sub">Cuaderno de estudio que analiza, traduce y aterriza cinco documentos académicos sobre <b style="color:var(--txt)">gobernanza, desempeño y clasificación</b> de los sistemas de salud. Cada documento trae traducción fiel, hallazgos clave y una tabla de conceptos, siempre con ejemplos de rehabilitación y atención comunitaria.</p>
+    <div class="dedic">🧠 Hecha para <b>Natalia</b> · terapia ocupacional &amp; kinesiología</div>
+    <div class="track">
+      <span class="tdoc done">Doc 1 · Eslabones de la gobernanza</span>
+      <span class="tdoc done">Doc 2 · Desempeño (HSPA)</span>
+      <span class="tdoc done">Doc 3 · Clasificación UE</span>
+      <span class="tdoc done">Doc 4 · Triángulo de reglas</span>
+      <span class="tdoc done">Doc 5 · Clarificar un problema</span>
+    </div>
+    <div class="chips" style="margin-top:22px">
+      <span class="chip">gobernanza</span><span class="chip">stewardship</span><span class="chip">triángulo</span>
+      <span class="chip">policymakers</span><span class="chip">providers</span><span class="chip">people</span>
+      <span class="chip">rendición de cuentas</span><span class="chip">poder</span><span class="chip">voz</span><span class="chip">acción colectiva</span>
+    </div>
+    <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <a href="indice_madre.html" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:linear-gradient(120deg,var(--li),var(--cy));color:#060911;font-family:'Sora';font-weight:700;font-size:.9rem;padding:11px 20px;border-radius:999px;box-shadow:0 0 26px rgba(163,230,53,.28)">📚 Índice madre</a>
+      <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);color:var(--txt);font-family:'Sora';font-weight:600;font-size:.9rem;padding:11px 20px;border-radius:999px;background:rgba(16,24,43,.6)">🧠 Bioestadística</a>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="progress" id="prog"></div>
+  <div class="navscroll" id="navs">
+    <a href="#ficha">Doc 1 · Gobernanza</a>
+    <a href="#doc2">Doc 2 · Desempeño (HSPA)</a>
+    <a href="#doc3">Doc 3 · Clasificación UE</a>
+    <a href="#doc4">Doc 4 · Triángulo de reglas</a>
+    <a href="#doc5">Doc 5 · Clarificar problema</a>
+    <a href="#relacion">Relación</a>
+    <a href="#indice">Índice madre</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ====================== DOC 1 ====================== -->
+<section class="mod" id="ficha">
+  <div class="modhead">
+    <div class="modnum">01</div>
+    <div>
+      <h2>Los eslabones perdidos de la gobernanza</h2>
+      <div class="modtag">Políticas y Administración · Bigdeli et al., 2020 · BMJ Global Health</div>
+    </div>
+  </div>
+
+  <div class="card escena">
+    <h4><span class="dot"></span>Ficha del documento</h4>
+    <dl class="ficha">
+      <dt>Título</dt><dd><i>Health systems governance: the missing links</i> (La gobernanza de los sistemas de salud: los eslabones perdidos).</dd>
+      <dt>Autores</dt><dd>Maryam Bigdeli, Benjamin Rouffy, Benjamin Downs Lane, Gerard Schmets, Agnes Soucat y el "Bellagio Group". Editor a cargo: Seye Abimbola.</dd>
+      <dt>Fuente</dt><dd><i>BMJ Global Health</i> 2020;5:e002533. Tipo: Comentario (commentary). Acceso abierto (CC BY-NC).</dd>
+      <dt>Tema central</dt><dd>Qué hemos entendido —y qué hemos descuidado— de la <b>gobernanza</b> como función de los sistemas de salud, usando como mapa un "triángulo" de tres actores.</dd>
+      <dt>Propósito</dt><dd>Presentar un marco para comprender la gobernanza, explorar las relaciones formales e informales entre actores e identificar las lagunas o <b>"eslabones perdidos"</b> que merecen más investigación e inversión.</dd>
+    </dl>
+  </div>
+
+  <div class="idea">💡 <b>Mapa en una frase.</b> La gobernanza se juega entre tres actores —<b>quienes deciden</b> (policymakers), <b>quienes proveen</b> (providers) y <b>la gente</b> (people)— en seis espacios. Hasta ahora miramos casi solo a los proveedores; los "eslabones perdidos" son cuatro: rendición de cuentas formal, relaciones de poder, voz de la población y acción colectiva.</div>
+</section>
+
+<!-- ============ §1 TRADUCCIÓN ============ -->
+<section class="mod" id="trad">
+  <div class="modhead">
+    <div class="modnum">§1</div>
+    <div>
+      <h2>Traducción íntegra, sección por sección</h2>
+      <div class="modtag">Fiel al original · bloques bilingües en los párrafos clave</div>
+    </div>
+  </div>
+  <p class="small">Traduzco el documento completo respetando su estructura. Para los párrafos más importantes incluyo el texto original en inglés y su traducción. Después de cada sección agrego un <b style="color:var(--cy)">insight</b> y una <b style="color:var(--vi)">analogía</b> para terapia ocupacional o kinesiología.</p>
+</section>
+
+<section class="mod" id="intro" style="border-top:none;padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Introducción</span> De proveer servicios a conducir el sistema</h3>
+  <p>En las últimas décadas los sistemas de salud se han transformado. El papel de los ministerios de salud ha cambiado: dejó de ser la <b>provisión directa</b> de servicios para convertirse en la <b>conducción (stewardship)</b> general del sector, incluyendo el financiamiento y la supervisión de los proveedores privados. Las reformas de salud impulsaron ese giro y dieron origen a nuevas instituciones: agencias nacionales de medicamentos, agencias de salud pública, agencias de control de enfermedades (p. ej., de cáncer) u organismos de financiamiento responsables de mancomunar riesgos y fondos, comprar servicios o focalizar en los pobres y los grupos vulnerables.</p>
+  <p>Shocks como crisis políticas o financieras, desastres naturales o epidemias también han afectado la forma de gobernar el sistema. En ese entorno cambiante, ejercer la <b>conducción</b> exige equilibrar los intereses de un amplio rango de actores, sobre todo cuando la descentralización multiplica el número de actores involucrados, por lo general con mayor autonomía.</p>
+
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"Health systems processes must move from a top-down to inclusive policy, planning and implementation processes, increasingly adopting a people-centred approach. […] People's voice is a core driver of health systems' performance towards Universal Health Coverage."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"Los procesos de los sistemas de salud deben pasar de procesos de política, planificación e implementación de arriba hacia abajo (top-down) a procesos inclusivos, adoptando cada vez más un enfoque centrado en las personas. […] La voz de las personas es un motor central del desempeño de los sistemas de salud hacia la Cobertura Universal de Salud."</p></div>
+  </div>
+
+  <div class="idea"><b>Insight clave.</b> El documento arranca con un cambio de paradigma: el Estado ya no "hace" todo, sino que <b>conduce</b> a muchos actores. Y declara desde el inicio su tesis de fondo —la <i>voz de la población</i> no es un adorno, es un motor del desempeño del sistema—, que luego reaparecerá como uno de los eslabones perdidos.</div>
+
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Es el mismo giro que vive un/a profesional cuando pasa de <b>atender paciente por paciente</b> a <b>coordinar un programa</b>: ya no ejecuta cada intervención, sino que fija estándares, articula al equipo, supervisa calidad y rinde cuentas. "Conducir" (stewardship) es dirigir la rehabilitación de toda una población, no solo tratar a quien está en la camilla.</p></div>
+  <p class="src">Fuente: Bigdeli et al. (2020), sección "Introduction".</p>
+</section>
+
+<section class="mod" id="marco" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Marco conceptual</span> El triángulo de la gobernanza</h3>
+  <p>El artículo define su objeto con precisión antes de dibujar el mapa:</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"In this paper, we understand 'governance' as 'ensuring that strategic policy frameworks exist and are combined with effective oversight, coalition building, regulation, attention to system-design and accountability'."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"En este artículo entendemos la 'gobernanza' como 'asegurar que existan marcos estratégicos de política y que se combinen con una supervisión eficaz, la construcción de coaliciones, la regulación, la atención al diseño del sistema y la rendición de cuentas'."</p></div>
+  </div>
+  <p>El marco (figura 1 del original) adapta el "triángulo de gobernanza" del <i>World Development Report 2004</i>, reelaborado luego por Brinkerhoff y Bossert (2008). Representa el <b>tejido</b> de la gobernanza explorando las relaciones entre y dentro de tres categorías de actores:</p>
+  <ul class="neo">
+    <li><b>Tomadores de decisiones (policy-makers):</b> organismos y agencias de gobierno, centrales y subnacionales; poder legislativo y ejecutivo; funcionarios electos (políticos) y no electos (burócratas).</li>
+    <li><b>Proveedores de servicios de salud (providers):</b> prestadores públicos y privados (con y sin fines de lucro), clínicos, paramédicos y no clínicos; gremios y asociaciones profesionales; redes de atención; y las organizaciones que suministran medicamentos y forman profesionales.</li>
+    <li><b>La gente (people):</b> ciudadanía y residentes, representantes de la población, asociaciones de pacientes, organizaciones de la sociedad civil y ONG, agrupaciones que protegen a los pobres o a los mayores, y los medios de comunicación. <mark>La ciudadanía se vuelve "usuaria" cuando interactúa con los proveedores.</mark></li>
+  </ul>
+  <p>Una decisión de diseño importante: reemplazaron las flechas del triángulo original por <b>engranajes</b>, para mostrar la naturaleza dinámica e interconectada de las relaciones. Y proponen "desempaquetar" el triángulo en <b>seis espacios</b>: tres <i>entre</i> las esferas y tres <i>dentro</i> de cada esfera.</p>
+
+  <div class="idea"><b>Insight clave.</b> El triángulo no es solo un dibujo de "quiénes son los actores": es una herramienta para preguntar <i>dónde</i> ocurre la gobernanza. Al abrir seis espacios (3 entre + 3 dentro), obliga a mirar también lo que pasa <b>dentro</b> de cada grupo, no solo entre grupos.</p></div>
+
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Piensa en el <b>equipo de salud</b> de un CESFAM como el triángulo: la <b>dirección y gestión</b> (policymakers) fija metas y recursos; terapeutas, kinesiólogos y médicos (providers) entregan la atención; y los <b>usuarios, familias y comunidad</b> (people) reciben, usan y reclaman. Los "seis espacios" son las relaciones del equipo: no basta mirar dirección↔terapeutas; también importa lo que pasa <i>dentro</i> del box de rehabilitación o <i>dentro</i> de la agrupación de usuarios.</p></div>
+  <p class="src">Fuente: Bigdeli et al. (2020), sección "Conceptual framework".</p>
+</section>
+
+<section class="mod" id="entre" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Relaciones entre esferas</span> Los tres lados del triángulo</h3>
+  <div class="card">
+    <h4><span class="dot" style="background:var(--cy);box-shadow:0 0 12px var(--cy)"></span>Decisores ↔ Proveedores</h4>
+    <p>Los tomadores de decisiones fijan objetivos, estándares y reglas, y entregan recursos financieros y no financieros <b>a cambio</b> de un nivel y una calidad de servicios acordados. Según la transparencia del sistema, los proveedores y sus lobbies pueden usar este espacio para presionar a quienes deciden.</p>
+  </div>
+  <div class="card">
+    <h4><span class="dot" style="background:var(--mg);box-shadow:0 0 12px var(--mg)"></span>Proveedores ↔ Gente</h4>
+    <p>Es <b>el corazón del sistema de salud</b>: la organización y entrega de servicios de promoción, prevención y atención curativa.</p>
+    <div class="bil">
+      <div class="en"><span class="lab">Texto original (inglés)</span><p>"The ability for users to exercise their client power strengthens utilisation and quality of services and increases providers' accountability to service users. Providers can also influence the behaviour of users through information dissemination."</p></div>
+      <div class="es"><span class="lab">Traducción al español</span><p>"La capacidad de los usuarios para ejercer su poder como clientes (client power) fortalece la utilización y la calidad de los servicios, y aumenta la rendición de cuentas de los proveedores hacia los usuarios. Los proveedores también pueden influir en el comportamiento de los usuarios mediante la difusión de información."</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h4><span class="dot" style="background:var(--vi);box-shadow:0 0 12px var(--vi)"></span>Gente ↔ Decisores</h4>
+    <p>Esta relación es el ejercicio de la <b>voz</b>: la expresión de demandas, necesidades y preferencias de la población (elecciones, lobby, incidencia, medios, activismo, consultas formales como Asambleas Nacionales de Salud). Prácticas como el <b>tokenismo</b> o la distorsión de la información (p. ej., medios estatales) pueden socavar su impacto. La <b>rendición de cuentas política</b> asegura cierto nivel de participación y que la voz sea tomada en cuenta.</p>
+  </div>
+
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>El "poder del cliente" es exactamente lo que buscas cuando pones a <b>la persona como protagonista de su terapia</b>: cuando el usuario entiende, elige y reclama, mejora la adherencia, sube la calidad y el equipo responde mejor. La "voz" es el <b>COSOC o consejo de desarrollo local</b> incidiendo en cómo se organiza el programa; el "tokenismo" es invitarlos a una reunión solo para la foto.</p></div>
+  <p class="src">Fuente: Bigdeli et al. (2020), sección "Relationships between the spheres".</p>
+</section>
+
+<section class="mod" id="dentro" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Relaciones dentro de esferas</span> Lo que pasa puertas adentro</h3>
+  <ul class="neo">
+    <li><b>Dentro de los decisores:</b> sistema de contrapesos (el legislativo controla al ejecutivo según la constitución); es la arena de la articulación multisectorial y de la delegación de poder: negociación entre ministerios (Salud y Hacienda), luchas de influencia entre parlamentarios, ejecutivo y funcionarios no electos.</li>
+    <li><b>Dentro de los proveedores:</b> es el mercado de la provisión; los prestadores compiten o cooperan y forman redes; los trabajadores crean asociaciones y gremios para controlar a sus propios miembros según cartas profesionales y para negociar un ambiente laboral justo.</li>
+    <li><b>Dentro de la gente:</b> hay que <b>desagregar</b> esta esfera, porque reúne grupos muy diversos con intereses contrapuestos (grupos de pacientes que presionan por entrar a un plan de beneficios; élite y pobres negociando cobertura financiera vs. impuestos a la salud). El proceso político está moldeado por el equilibrio de poder entre élite, clase media y pobres, y también por lengua, religión u origen étnico o geográfico.</li>
+  </ul>
+  <p>El artículo cierra el marco con una distinción que será su columna vertebral: las relaciones clave se dividen en <b>mecanismos formales</b> y <b>procesos informales</b>.</p>
+
+  <div class="idea"><b>Insight clave.</b> Citando a Olson, el texto advierte que <mark>los grupos pequeños con intereses intensos influyen más</mark> que las mayorías dispersas. Eso explica por qué una minoría bien organizada puede capturar una política de salud aunque afecte a pocos.</div>
+
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>"Desagregar a la gente" es no tratar a "la comunidad" como un bloque: las necesidades de una persona mayor con dependencia, de un cuidador y de un niño con discapacidad <b>compiten</b> por las mismas horas de rehabilitación. Reconocer esos intereses distintos es la base de una priorización justa.</p></div>
+  <p class="src">Fuente: Bigdeli et al. (2020), sección "Relationships within the spheres".</p>
+</section>
+
+<section class="mod" id="eslabones" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Eslabones perdidos</span> El diagnóstico central</h3>
+  <p>Aquí está el corazón del comentario. Primero, el problema de fondo del campo: Barbazza y Tello (2014) mostraron que los marcos de gobernanza se han desarrollado por separado, sin un marco de referencia compartido; Pyone et al. (2017) identificaron <b>16 marcos</b> publicados entre 1994 y 2016, de los cuales <b>solo 5</b> se aplicaron en la práctica. La gobernanza, dicen, aún no es una función "accionable".</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"we, as a global health community, have essentially focused on one sphere of stakeholders, that is, the providers; venturing only partially in the spheres of policy makers and clients."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"nosotros, como comunidad de salud global, nos hemos concentrado esencialmente en una esfera de actores, es decir, los proveedores; aventurándonos solo parcialmente en las esferas de los tomadores de decisiones y de la población."</p></div>
+  </div>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"Furthermore, we have so far equated governance with government, recognising only the legitimacy of the Ministry of Health as the main governing body in the health sector."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"Además, hasta ahora hemos equiparado la gobernanza con el gobierno, reconociendo solo la legitimidad del Ministerio de Salud como el principal órgano de gobierno en el sector salud."</p></div>
+  </div>
+  <p>Sobre ese diagnóstico, el artículo detalla <b>cuatro eslabones perdidos</b>:</p>
+
+  <div class="card trampa">
+    <h4><span class="dot"></span>1. Rendición de cuentas formal</h4>
+    <p>Al concentrarnos en la entrega de servicios y en el rol rector del Ministerio de Salud, descuidamos a otros actores formales y las líneas de rendición de cuentas que los unen. Los sistemas modernos exigen múltiples jugadores en el legislativo y el ejecutivo (parlamentos, Ministerio de Hacienda) y, para temas como las <b>enfermedades no transmisibles</b> o la <b>resistencia antimicrobiana</b>, a los ministerios de agricultura, industria o comercio. Agencias autónomas (de salud pública, de medicamentos, aseguradoras sociales) también gobiernan: mapear sus mandatos y capacidades es clave.</p>
+  </div>
+  <div class="card trampa">
+    <h4><span class="dot"></span>2. Relaciones de poder</h4>
+    <p>En paralelo a los roles formales, el poder crea vínculos y tensiones informales. El <i>World Development Report 2017</i> subraya las asimetrías de poder y la influencia directa de las élites, sea con poder <b>de jure</b> (formalmente mandatado) o <b>de facto</b> (control de recursos): el cambio ocurre cuando las élites poderosas lo aceptan. Ejemplos de poder informal <i>entre</i> esferas: la huelga y el boicot de estudiantes de medicina en Marruecos, o la huelga masiva de médicos en Corea del Sur ante la separación entre prescribir y dispensar. Grupos de proveedores usan su poder colectivo para confrontar al "compacto".</p>
+  </div>
+  <div class="card trampa">
+    <h4><span class="dot"></span>3. Voz de la población</h4>
+    <div class="bil" style="margin-top:4px">
+      <div class="en"><span class="lab">Texto original (inglés)</span><p>"Population voice, as a powerful governance mechanism, holding decision makers responsible and providers accountable has seldom been explored or used as a governance mechanism in the health sector."</p></div>
+      <div class="es"><span class="lab">Traducción al español</span><p>"La voz de la población, como un poderoso mecanismo de gobernanza que responsabiliza a quienes deciden y exige rendición de cuentas a los proveedores, rara vez ha sido explorada o utilizada como mecanismo de gobernanza en el sector salud."</p></div>
+    </div>
+    <p>Hemos reducido a la "gente" a <b>pacientes</b>, usuarios pasivos y casi solo receptores de atención curativa. Solo recientemente aparece la idea de individuos y comunidades como <b>actores de su propia salud</b>. Experiencias como los <i>États généraux de la santé</i> (Francia), la Asamblea Nacional de Salud (Tailandia) o el <i>Dialogue sociétal</i> (Túnez) buscan crear un <b>contrato social</b> en salud. Pero es difícil: acecha el <b>tokenismo</b> y el riesgo de <b>captura</b> por grupos de interés (p. ej., la industria farmacéutica).</p>
+  </div>
+  <div class="card trampa">
+    <h4><span class="dot"></span>4. Acción colectiva</h4>
+    <p>Solemos poner el poder de decisión en manos del Ministro de Salud, cuando en realidad las decisiones críticas dependen de muchos actores (élites partidarias, gobiernos locales, sociedad civil, sindicatos, actores internacionales). Los grupos forman <b>coaliciones</b> para influir; las élites influyen más. Importa entender cómo surgen los grupos de presión y cómo las instituciones responden, en especial para sostener la provisión de <b>bienes públicos</b> que afectan la salud.</p>
+    <div class="bil" style="margin-top:4px">
+      <div class="en"><span class="lab">Texto original (inglés)</span><p>"These goods on which societies have underinvested for a range of behavioural and economic reasons, of critical importance as illustrated by the COVID-19 pandemic, cannot be delivered by the market."</p></div>
+      <div class="es"><span class="lab">Traducción al español</span><p>"Estos bienes, en los que las sociedades han subinvertido por una serie de razones conductuales y económicas, de importancia crítica como lo ilustró la pandemia de COVID-19, no pueden ser provistos por el mercado."</p></div>
+    </div>
+  </div>
+
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Los cuatro eslabones aterrizan en la práctica comunitaria: la <b>rendición de cuentas</b> es el mapa de responsabilidades entre programa, dirección y Servicio de Salud; el <b>poder informal</b> es ese coordinador o gremio que inclina decisiones aunque no aparezca en el organigrama; la <b>voz</b> es tratar a la comunidad como protagonista (valor central de la TO), no como receptora pasiva; y la <b>acción colectiva</b> es organizar al barrio para conseguir rampas, veredas y espacios accesibles —bienes públicos que el mercado no entrega y que determinan la funcionalidad de las personas—.</p></div>
+  <p class="src">Fuente: Bigdeli et al. (2020), sección "Missing links" (Formal relations of accountability · Relations of power · Population voice · Collective action).</p>
+</section>
+
+<section class="mod" id="cierre" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Conclusión</span> Para qué sirve el triángulo</h3>
+  <p>El triángulo de gobernanza no es nuevo: se publicó hace 15 años para enmarcar la entrega de servicios a poblaciones pobres y vulnerables. Lo novedoso de este artículo es <b>usarlo para explorar relaciones formales e informales</b> e identificar lagunas. Cumple un doble propósito: promover un entendimiento común de la gobernanza construyendo sobre enfoques ya difundidos, e identificar vacíos que justifican más investigación. Explorar estos eslabones perdidos —concluyen— ayudará a comprender mejor los mecanismos de gobernanza y a diseñar e implementar políticas e intervenciones de salud más eficaces.</p>
+  <p class="src">Fuente: Bigdeli et al. (2020), sección "Conclusion".</p>
+</section>
+
+<!-- ============ §2 HALLAZGOS ============ -->
+<section class="mod" id="hallazgos">
+  <div class="modhead">
+    <div class="modnum">§2</div>
+    <div>
+      <h2>Ideas centrales y hallazgos</h2>
+      <div class="modtag">11 hallazgos · evidencia, explicación, implicancia y pregunta de estudio</div>
+    </div>
+  </div>
+
+  <div class="find">
+    <div class="ftop"><div class="fnum">1</div><div class="fttl">El rol del Estado pasó de "proveer" a "conducir" (stewardship)</div></div>
+    <dl>
+      <dt>Evidencia</dt><dd class="ev">"The role of ministries of health has changed, progressively shifting from direct provision of health services to overall stewardship of the health sector" (Introducción).</dd>
+      <dt>Explicación</dt><dd>Gobernar ya no es ejecutar cada servicio, sino fijar reglas, financiar, supervisar y articular a muchos actores autónomos. La descentralización multiplica esos actores.</dd>
+      <dt>Implicancia TO/Kine</dt><dd>Entender quién "conduce" aclara a quién reclamar y con quién coordinar un programa de rehabilitación, más allá de "el que me manda".</dd>
+      <dt class="q">Pregunta</dt><dd class="q">¿Qué funciones de "conducción" ejerce el Servicio de Salud sobre tu CESFAM que no son provisión directa?</dd>
+    </dl>
+  </div>
+
+  <div class="find">
+    <div class="ftop"><div class="fnum">2</div><div class="fttl">La gobernanza se define por cinco verbos, no solo por "mandar"</div></div>
+    <dl>
+      <dt>Evidencia</dt><dd class="ev">Gobernanza = "effective oversight, coalition building, regulation, attention to system-design and accountability" (Marco conceptual).</dd>
+      <dt>Explicación</dt><dd>Supervisar, construir coaliciones, regular, diseñar el sistema y rendir cuentas: cinco funciones, no una orden jerárquica.</dd>
+      <dt>Implicancia TO/Kine</dt><dd>Un buen coordinador de programa hace las cinco cosas; medir solo "¿se cumplió la orden?" deja fuera coaliciones y rendición de cuentas.</dd>
+      <dt class="q">Pregunta</dt><dd class="q">De esos cinco verbos, ¿cuál es el más débil en tu nivel de atención?</dd>
+    </dl>
+  </div>
+
+  <div class="find">
+    <div class="ftop"><div class="fnum">3</div><div class="fttl">Tres actores, seis espacios: el aporte del triángulo</div></div>
+    <dl>
+      <dt>Evidencia</dt><dd class="ev">"six different spaces where governance function takes place": tres entre esferas y tres dentro de ellas (Marco conceptual).</dd>
+      <dt>Explicación</dt><dd>El marco obliga a mirar también lo que ocurre <i>dentro</i> de cada grupo, no solo entre grupos. Los engranajes (en vez de flechas) marcan que todo se mueve junto.</dd>
+      <dt>Implicancia TO/Kine</dt><dd>Los conflictos de un programa muchas veces están <i>dentro</i> del equipo o <i>dentro</i> de la comunidad, no solo entre jefatura y equipo.</dd>
+      <dt class="q">Pregunta</dt><dd class="q">Dibuja tu equipo como triángulo: ¿en cuál de los seis espacios hay hoy más fricción?</dd>
+    </dl>
+  </div>
+
+  <div class="find">
+    <div class="ftop"><div class="fnum">4</div><div class="fttl">El "poder del cliente" mejora uso, calidad y rendición de cuentas</div></div>
+    <dl>
+      <dt>Evidencia</dt><dd class="ev">"The ability for users to exercise their client power strengthens utilisation and quality of services and increases providers' accountability to service users" (Relaciones entre esferas).</dd>
+      <dt>Explicación</dt><dd>Cuando el usuario puede elegir, exigir y opinar, el sistema responde mejor. Es un mecanismo de gobernanza, no solo "buena atención".</dd>
+      <dt>Implicancia TO/Kine</dt><dd>Poner a la persona como protagonista de su terapia (valor central de la TO) <i>es</i> fortalecer la gobernanza desde abajo.</dd>
+      <dt class="q">Pregunta</dt><dd class="q">¿Qué canal real tiene tu usuario para que su opinión cambie el servicio?</dd>
+    </dl>
+  </div>
+
+  <div class="find">
+    <div class="ftop"><div class="fnum">5</div><div class="fttl">La "voz" puede ser auténtica o puro tokenismo</div></div>
+    <dl>
+      <dt>Evidencia</dt><dd class="ev">"practices like tokenism or distortion of the information disseminated […] can undermine the impact of participatory processes" (Relaciones entre esferas).</dd>
+      <dt>Explicación</dt><dd>Abrir una instancia de participación no garantiza que la voz influya. El tokenismo —participación simbólica— la vacía.</dd>
+      <dt>Implicancia TO/Kine</dt><dd>Un consejo de usuarios que solo valida lo ya decidido no ejerce voz real; la participación debe poder <i>cambiar</i> algo.</dd>
+      <dt class="q">Pregunta</dt><dd class="q">¿Cómo distinguirías, en tu CESFAM, participación real de tokenismo?</dd>
+    </dl>
+  </div>
+
+  <div class="find">
+    <div class="ftop"><div class="fnum">6</div><div class="fttl">Los grupos pequeños y organizados influyen más que las mayorías</div></div>
+    <dl>
+      <dt>Evidencia</dt><dd class="ev">"small groups with important vested interests are more likely to influence the system while other groups […] are less likely to organise" (Relaciones dentro de esferas; cita a Olson).</dd>
+      <dt>Explicación</dt><dd>Una minoría intensa y coordinada puede capturar decisiones que afectan a muchos.</dd>
+      <dt>Implicancia TO/Kine</dt><dd>Las necesidades dispersas (p. ej., personas mayores con dependencia) pierden frente a grupos ruidosos si no se organizan.</dd>
+      <dt class="q">Pregunta</dt><dd class="q">¿Qué grupo poco "ruidoso" pero numeroso está subrepresentado en las decisiones de tu red?</dd>
+    </dl>
+  </div>
+
+  <div class="find">
+    <div class="ftop"><div class="fnum">7</div><div class="fttl">La gran crítica: miramos casi solo a los proveedores</div></div>
+    <dl>
+      <dt>Evidencia</dt><dd class="ev">"we […] have essentially focused on one sphere of stakeholders, that is, the providers; venturing only partially in the spheres of policy makers and clients" (Missing links).</dd>
+      <dt>Explicación</dt><dd>La inversión histórica se concentró en fortalecer la oferta (el "compacto" decisores–proveedores), vía incentivos y pago por desempeño.</dd>
+      <dt>Implicancia TO/Kine</dt><dd>Mejorar solo la prestación (más sesiones, más metas) deja intactos los problemas de poder y de voz que también explican los resultados.</dd>
+      <dt class="q">Pregunta</dt><dd class="q">¿Tus indicadores miden solo oferta, o también voz y rendición de cuentas?</dd>
+    </dl>
+  </div>
+
+  <div class="find">
+    <div class="ftop"><div class="fnum">8</div><div class="fttl">Error conceptual: equiparar "gobernanza" con "gobierno"</div></div>
+    <dl>
+      <dt>Evidencia</dt><dd class="ev">"we have so far equated governance with government, recognising only the legitimacy of the Ministry of Health as the main governing body" (Missing links).</dd>
+      <dt>Explicación</dt><dd>Gobernar la salud involucra parlamentos, Hacienda, agencias autónomas, otros sectores y la sociedad civil, no solo al MINSAL.</dd>
+      <dt>Implicancia TO/Kine</dt><dd>Para temas intersectoriales (discapacidad, cuidados, accesibilidad) hay que sentar a educación, municipio y transporte, no solo a salud.</dd>
+      <dt class="q">Pregunta</dt><dd class="q">¿Qué decisión que afecta tu práctica depende de un actor fuera del sector salud?</dd>
+    </dl>
+  </div>
+
+  <div class="find">
+    <div class="ftop"><div class="fnum">9</div><div class="fttl">El poder es de jure y de facto; el cambio requiere a las élites</div></div>
+    <dl>
+      <dt>Evidencia</dt><dd class="ev">WDR 2017: élites con poder "de jure (eg, formally mandated) or de facto (eg, control over resources)"; "Changes […] occur only when powerful elites agree" (Relations of power).</dd>
+      <dt>Explicación</dt><dd>El organigrama (de jure) no agota el poder real (de facto, por control de recursos o información). Ignorarlo lleva a políticas subóptimas.</dd>
+      <dt>Implicancia TO/Kine</dt><dd>Una buena propuesta técnica no avanza sin leer quién tiene poder real sobre presupuesto y agenda.</dd>
+      <dt class="q">Pregunta</dt><dd class="q">¿Quién tiene poder <i>de facto</i> sobre los recursos de rehabilitación en tu red?</dd>
+    </dl>
+  </div>
+
+  <div class="find">
+    <div class="ftop"><div class="fnum">10</div><div class="fttl">La voz de la población como mecanismo de gobernanza, no como favor</div></div>
+    <dl>
+      <dt>Evidencia</dt><dd class="ev">"Population voice […] holding decision makers responsible and providers accountable has seldom been explored or used as a governance mechanism" (Population voice).</dd>
+      <dt>Explicación</dt><dd>La participación puede crear un "contrato social" en salud y contrapesar el poder informal, pero exige evitar tokenismo y captura.</dd>
+      <dt>Implicancia TO/Kine</dt><dd>La participación comunitaria no es relleno del plan: es un dispositivo que mejora la rendición de cuentas del sistema.</dd>
+      <dt class="q">Pregunta</dt><dd class="q">¿Qué experiencia local conoces que se parezca a una "Asamblea de Salud"?</dd>
+    </dl>
+  </div>
+
+  <div class="find">
+    <div class="ftop"><div class="fnum">11</div><div class="fttl">Bienes públicos de salud: el mercado no los entrega</div></div>
+    <dl>
+      <dt>Evidencia</dt><dd class="ev">Bienes "underinvested […] of critical importance as illustrated by the COVID-19 pandemic, cannot be delivered by the market" (Collective action).</dd>
+      <dt>Explicación</dt><dd>Saneamiento, seguridad vial, vigilancia o reducción de contaminación requieren acción colectiva y coaliciones, no oferta de mercado.</dd>
+      <dt>Implicancia TO/Kine</dt><dd>La accesibilidad del entorno (rampas, veredas, transporte) es un bien público que determina la funcionalidad: organizarse por él es parte del trabajo.</dd>
+      <dt class="q">Pregunta</dt><dd class="q">¿Qué bien público, hoy ausente, limita más la funcionalidad de tus usuarios?</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ §3 CONCEPTOS ============ -->
+<section class="mod" id="conceptos">
+  <div class="modhead">
+    <div class="modnum">§3</div>
+    <div>
+      <h2>Tabla de conceptos clave</h2>
+      <div class="modtag">Inglés → Español · definición según el documento · relevancia TO/Kinesiología</div>
+    </div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Concepto (inglés)</th><th>Español</th><th>Definición según el documento</th><th>Relevancia TO/Kine</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Governance</td><td>Gobernanza</td><td>Asegurar marcos estratégicos de política combinados con supervisión, construcción de coaliciones, regulación, diseño del sistema y rendición de cuentas.</td><td>Marco para entender quién decide y cómo se coordina la atención, más allá del jefe directo.</td></tr>
+        <tr><td class="k">Stewardship</td><td>Conducción / rectoría</td><td>Rol del Estado que reemplaza la provisión directa: financiar, supervisar y articular actores.</td><td>Equivale a coordinar un programa en vez de atender caso por caso.</td></tr>
+        <tr><td class="k">Governance triangle</td><td>Triángulo de gobernanza</td><td>Mapa de tres actores (decisores, proveedores, gente) y seis espacios de relación (3 entre + 3 dentro).</td><td>Sirve para ubicar dónde está la fricción en un equipo de salud.</td></tr>
+        <tr><td class="k">Policy-makers</td><td>Tomadores de decisiones</td><td>Gobierno central y subnacional, legislativo y ejecutivo, funcionarios electos y no electos.</td><td>Dirección, gestión y autoridad sanitaria que fijan metas y recursos.</td></tr>
+        <tr><td class="k">Providers</td><td>Proveedores</td><td>Prestadores públicos y privados, gremios, redes de atención, y quienes suministran insumos y formación.</td><td>Terapeutas, kinesiólogos, médicos y sus gremios.</td></tr>
+        <tr><td class="k">People</td><td>La gente / población</td><td>Ciudadanía, representantes, asociaciones de pacientes, sociedad civil, medios; se vuelven usuarios al interactuar con proveedores.</td><td>Usuarios, familias, cuidadores y comunidad.</td></tr>
+        <tr><td class="k">Client power</td><td>Poder del cliente</td><td>Capacidad de los usuarios de exigir y elegir, que mejora uso, calidad y rendición de cuentas.</td><td>La persona como protagonista de su terapia.</td></tr>
+        <tr><td class="k">Voice</td><td>Voz</td><td>Expresión de demandas, necesidades y preferencias de la población (elecciones, consultas, activismo).</td><td>Participación de usuarios y consejos locales en el diseño del servicio.</td></tr>
+        <tr><td class="k">Accountability</td><td>Rendición de cuentas</td><td>Responder por decisiones y recursos; formal (líneas institucionales) y política (que la voz se considere).</td><td>Mapa de responsabilidades entre programa, dirección y red.</td></tr>
+        <tr><td class="k">Compact</td><td>Compacto / acuerdo</td><td>Relación decisores–proveedores: recursos a cambio de nivel y calidad de servicios acordados.</td><td>El convenio de metas y recursos del CESFAM.</td></tr>
+        <tr><td class="k">De jure / de facto power</td><td>Poder formal / real</td><td>Poder formalmente mandatado vs. poder efectivo por control de recursos o información.</td><td>Distingue el organigrama de quién manda de verdad sobre el presupuesto.</td></tr>
+        <tr><td class="k">Tokenism</td><td>Tokenismo</td><td>Participación simbólica que no influye realmente en las decisiones.</td><td>Consejo de usuarios convocado solo para validar lo ya decidido.</td></tr>
+        <tr><td class="k">Collective action</td><td>Acción colectiva</td><td>Coaliciones de actores para influir en políticas y sostener bienes públicos.</td><td>Organizarse por accesibilidad y entornos saludables.</td></tr>
+        <tr><td class="k">Public goods for health</td><td>Bienes públicos para la salud</td><td>Bienes subprovistos por el mercado (saneamiento, seguridad vial, vigilancia) que requieren acción colectiva.</td><td>Entornos accesibles que determinan la funcionalidad.</td></tr>
+        <tr><td class="k">People-centred approach</td><td>Enfoque centrado en las personas</td><td>Procesos inclusivos de política, planificación e implementación (vs. top-down).</td><td>Coincide con el eje persona-ocupación de la TO.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ FIDELIDAD ============ -->
+<section class="mod" id="fidelidad">
+  <div class="modhead">
+    <div class="modnum">✓</div>
+    <div>
+      <h2>Verificación de fidelidad</h2>
+      <div class="modtag">Control interno antes de entregar</div>
+    </div>
+  </div>
+  <div class="card">
+    <p>Antes de publicar revisé que: <b>(1)</b> cada idea importante esté anclada a una cita textual del documento (ver bloques bilingües y las líneas "Evidencia"); <b>(2)</b> la traducción conserve el sentido original; y <b>(3)</b> ninguna afirmación esté inventada. Las analogías y las implicancias para TO/Kinesiología son <i>interpretación pedagógica</i>, claramente separadas de lo que el documento afirma.</p>
+    <div class="niv">
+      <span class="n1">■ Lo que el documento afirma (citas)</span>
+      <span class="n2">■ Lo que se infiere razonablemente</span>
+      <span class="n3">■ Interpretación / aplicación TO-Kine (analogías)</span>
+    </div>
+    <p class="small">Nota de alcance: este comentario no presenta datos ni estadísticas propias; es un artículo conceptual. No hay cifras que verificar, sino fidelidad conceptual y de traducción.</p>
+  </div>
+
+  <details class="q">
+    <summary>Repaso rápido · ¿cuáles son los cuatro eslabones perdidos?</summary>
+    <p>Rendición de cuentas formal, relaciones de poder, voz de la población y acción colectiva. El diagnóstico de fondo: nos concentramos en los proveedores y equiparamos "gobernanza" con "gobierno" (el MINSAL).</p>
+  </details>
+</section>
+
+<!-- ====================== DOC 2 ====================== -->
+<section class="mod" id="doc2">
+  <div class="modhead">
+    <div class="modnum">02</div>
+    <div>
+      <h2>Evaluar el desempeño del sistema de salud (HSPA)</h2>
+      <div class="modtag">Políticas y Administración · Papanicolas, Rajan, Karanikolos, Soucat y Figueras (eds.), OMS/European Observatory, 2022</div>
+    </div>
+  </div>
+
+  <div class="card escena">
+    <h4><span class="dot"></span>Ficha del documento</h4>
+    <dl class="ficha">
+      <dt>Título</dt><dd><i>Health system performance assessment: a framework for policy analysis</i> (Evaluación del desempeño del sistema de salud: un marco para el análisis de políticas).</dd>
+      <dt>Autores</dt><dd>Irene Papanicolas, Dheepa Rajan, Marina Karanikolos, Agnes Soucat y Josep Figueras (editores), con múltiples autores de la OMS y del European Observatory.</dd>
+      <dt>Fuente</dt><dd>OMS / European Observatory on Health Systems and Policies · <i>Health Policy Series</i> Nº 57 (2022). Es un <b>libro completo</b> de 9 capítulos.</dd>
+      <dt>Tema central</dt><dd>Un marco práctico —el <b>HSPA Framework for UHC</b>— para medir qué tan bien funciona un sistema de salud, conectando lo que el sistema <i>hace</i> (sus funciones) con lo que <i>logra</i> (sus metas).</dd>
+      <dt>Propósito</dt><dd>Armonizar las muchas herramientas de evaluación existentes bajo un marco común, con el horizonte de la Cobertura Universal de Salud (CUS/UHC).</dd>
+    </dl>
+  </div>
+
+  <div class="trampa card">
+    <h4><span class="dot"></span>Alcance de este análisis (transparencia)</h4>
+    <p>Por ser un libro extenso, este módulo trata <b>a fondo</b> el marco (Cap. 1–3) y las funciones de <b>gobernanza</b> (Cap. 4), <b>financiamiento</b> (Cap. 6) y <b>prestación de servicios</b> (Cap. 7); de la <b>generación de recursos</b> (Cap. 5) da una síntesis fiel, igual que de la aplicación del marco (Cap. 8–9). Todo lo citado proviene del texto; nada se inventa.</p>
+  </div>
+
+  <div class="idea">💡 <b>Mapa en una frase.</b> Un sistema de salud funciona bien cuando sus <b>cuatro funciones</b> (gobernanza, financiamiento, generación de recursos y prestación de servicios) funcionan bien, porque esas funciones alimentan las <b>metas</b> del sistema (salud, centrado en las personas, protección financiera + equidad y eficiencia transversales). El marco HSPA es el mapa que conecta funciones → objetivos intermedios → metas finales.</div>
+</section>
+
+<section class="mod" id="d2-marco" style="border-top:none;padding-top:10px;margin-top:10px">
+  <div class="modnum" style="width:auto;height:auto;padding:4px 12px;border-radius:9px;font-size:.8rem;display:inline-block">§1</div>
+  <h3 class="sub"><span class="pin">Síntesis</span> ¿Qué es un sistema de salud y cómo se evalúa?</h3>
+  <p>El libro parte de un problema real: existen <b>demasiadas</b> herramientas de evaluación (HSA) con nombres y métodos distintos, lo que confunde a quienes deciden. El marco HSPA busca ordenar ese desorden. Primero define qué es un sistema de salud:</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"The resources, actors and institutions related to the financing, regulation and provision of health actions, where health actions are any set of activities whose primary intent is to improve or maintain health."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"Los recursos, actores e instituciones relacionados con el financiamiento, la regulación y la provisión de acciones de salud, donde las acciones de salud son cualquier conjunto de actividades cuya intención primaria es mejorar o mantener la salud."</p></div>
+  </div>
+  <p>Esa frase —"cuya intención primaria es mejorar la salud"— fija el <b>límite (boundary)</b> del sistema: decide quién es responsable de los resultados. Un límite amplio (incluir vivienda, educación) describe mejor la realidad, pero dificulta atribuir responsabilidades; uno estrecho (solo la atención) facilita la rendición de cuentas pero deja fuera determinantes potentes.</p>
+
+  <div class="idea"><b>Insight clave.</b> El marco se construye sobre una premisa simple y exigente: <mark>el desempeño global del sistema es el producto del buen desempeño de cada una de sus funciones</mark>. Por eso evaluar no es describir: es medir procesos y ligarlos a resultados.</div>
+
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Evaluar el desempeño de un sistema es como la <b>evaluación funcional</b> de una persona: no basta con mirar una parte (la fuerza de un músculo). Hay que valorar resultados, procesos, acceso, equidad y contexto en conjunto. Y fijar el "límite" es decidir de qué eres responsable: ¿solo de la sesión de terapia, o también del entorno que condiciona la funcionalidad?</p></div>
+  <p class="src">Fuente: Papanicolas et al. (2022), Cap. 1–2 (secciones 1.3 y 2.3).</p>
+</section>
+
+<section class="mod" id="d2-func" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Las cuatro funciones</span> Lo que el sistema hace</h3>
+  <p>Siguiendo el <i>Informe Mundial de la Salud 2000</i>, el marco organiza el sistema en cuatro <b>funciones</b> (lo que el sistema hace), cada una con sus <b>subfunciones</b>:</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"to achieve their goals, all health systems have to carry out some basic functions, regardless of how they are organized: they have to provide services; develop health workers and other key resources; mobilize and allocate finances, and ensure health system leadership and governance."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"para alcanzar sus metas, todos los sistemas de salud deben cumplir algunas funciones básicas, con independencia de cómo estén organizados: deben prestar servicios; desarrollar personal de salud y otros recursos clave; movilizar y asignar los fondos, y asegurar el liderazgo y la gobernanza del sistema."</p></div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Función</th><th>Qué hace</th><th>Subfunciones (según el libro)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Gobernanza</td><td>Conduce y habilita a las otras tres</td><td>Política y visión · voz de los actores · información e inteligencia · legislación y regulación</td></tr>
+        <tr><td class="k">Generación de recursos</td><td>Crea los insumos</td><td>Personal de salud · infraestructura y equipamiento médico · fármacos y otros consumibles</td></tr>
+        <tr><td class="k">Financiamiento</td><td>Moviliza y asigna el dinero</td><td>Recaudación de ingresos · mancomunación (pooling) · compra (purchasing) · cobertura</td></tr>
+        <tr><td class="k">Prestación de servicios</td><td>Entrega la atención</td><td>Salud pública · atención primaria · atención especializada</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Las funciones son los "sistemas corporales" del sistema de salud: la gobernanza es el sistema nervioso que coordina; la generación de recursos, el musculoesquelético (lo que ejecuta); el financiamiento, el circulatorio (lleva recursos a donde hacen falta); y la prestación, la conducta funcional observable. Si uno falla, el desempeño global cae.</p></div>
+  <p class="src">Fuente: Papanicolas et al. (2022), Cap. 3 (3.2) y Cap. 5–7; glosario Cap. 8 (Box 8.1).</p>
+</section>
+
+<section class="mod" id="d2-metas" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Metas y objetivos intermedios</span> Lo que el sistema logra</h3>
+  <p>El marco propone <b>cinco metas</b> del sistema de salud, tres fundamentales y dos transversales, y dos <b>objetivos intermedios</b> que son el puente hacia esas metas:</p>
+  <ul class="neo">
+    <li><b>Mejora de la salud</b> (health improvement) — de la población, a lo largo del ciclo vital.</li>
+    <li><b>Centrado en las personas</b> (people-centredness) — responder a necesidades médicas y no médicas; respeto, confianza, voz, elección y coproducción.</li>
+    <li><b>Protección financiera</b> — proteger del empobrecimiento o el gasto catastrófico por enfermedad.</li>
+    <li><b>Equidad</b> del sistema (transversal) — justicia en la distribución de las otras metas.</li>
+    <li><b>Eficiencia</b> del sistema (transversal) — lograr las metas con los recursos disponibles.</li>
+  </ul>
+  <p>Los <b>objetivos intermedios</b> son <b>acceso</b> y <b>calidad</b> (calidad = efectividad, seguridad y experiencia del usuario). El acceso va "antes" que la calidad: primero hay que llegar al sistema para que la calidad importe. Estos objetivos coinciden con el desempeño de la prestación de servicios.</p>
+
+  <div class="idea"><b>Insight clave.</b> La gobernanza tiene un enlace <b>directo</b> con el "centrado en las personas": <mark>un sistema que involucra a la gente en las decisiones es más receptivo a sus necesidades</mark>. Los demás enlaces suelen ser indirectos y pasan por la prestación de servicios.</div>
+
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Las metas son los <b>objetivos del plan de tratamiento de la población</b>: no solo "mejorar la función" (salud), sino hacerlo respetando a la persona, sin arruinarla económicamente, con justicia entre grupos y sin derrochar recursos. "Acceso y calidad" son como lograr primero que la persona <i>llegue</i> a la terapia y luego que la terapia sea <i>buena</i>.</p></div>
+  <p class="src">Fuente: Papanicolas et al. (2022), Cap. 3 (3.2.3–3.3) y Cap. 8 (8.2.2).</p>
+</section>
+
+<section class="mod" id="d2-gob" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Gobernanza (Cap. 4)</span> La función que habilita a las demás</h3>
+  <p>El libro adopta la misma definición de gobernanza que el Doc 1:</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"governance is ensuring [that] strategic policy frameworks exist and are combined with effective oversight, coalition-building, regulation, attention to system design and accountability."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"la gobernanza es asegurar que existan marcos estratégicos de política, combinados con una supervisión eficaz, la construcción de coaliciones, la regulación, la atención al diseño del sistema y la rendición de cuentas."</p></div>
+  </div>
+  <p>De esa definición se derivan <b>cuatro subfunciones</b> de gobernanza: <b>política y visión</b> (marcos estratégicos), <b>voz de los actores</b> (construcción de coaliciones), <b>información e inteligencia</b> (rendición de cuentas) y <b>legislación y regulación</b> (supervisión y regulación). Además, la gobernanza no solo se ejerce "en general", sino <i>dentro</i> de cada función: hay "gobernanza del financiamiento", "gobernanza de la generación de recursos" y "gobernanza de la prestación".</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"Governance is arguably the most important enabling function within the health system as governance actions provide both a foundation and a lever for the resource generation, financing and service delivery functions."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"La gobernanza es, posiblemente, la función habilitante más importante del sistema de salud, ya que sus acciones proporcionan tanto un cimiento como una palanca para las funciones de generación de recursos, financiamiento y prestación de servicios."</p></div>
+  </div>
+  <p>Una pieza clave es la <b>colaboración intersectorial</b> (salud en todas las políticas): la gobernanza alcanza determinantes de la salud fuera del sector —educación, vivienda, transporte, protección social, energía— trabajando con otros sectores. El libro lo ilustra con el <i>Healthy Housing Programme</i> de Nueva Zelanda: tras un brote de meningococo en viviendas hacinadas, salud se coordinó con vivienda, desarrollo social y energía, y a 10 años bajaron las hospitalizaciones agudas en menores de 34.</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"if the quality of its democracy is poor, and the rule of law is lacking, there is little point in trying to address transparency and participation in the health sector."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"si la calidad de su democracia es pobre y falta el Estado de derecho, de poco sirve intentar abordar la transparencia y la participación en el sector salud."</p></div>
+  </div>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>El caso de la vivienda es puro territorio de TO/Kinesiología comunitaria: la mejor "intervención" para la salud respiratoria no fue clínica, sino <b>aislar y ventilar las casas</b>. La gobernanza que colabora con vivienda y municipio es la que consigue rampas, entornos accesibles y hogares seguros —determinantes de la funcionalidad que ningún box resuelve solo—.</p></div>
+  <p class="src">Fuente: Papanicolas et al. (2022), Cap. 4 (4.1–4.3) y Cap. 8 (Caso 1, vivienda).</p>
+</section>
+
+<section class="mod" id="d2-fin" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Financiamiento (Cap. 6)</span> Cómo entra y se gasta el dinero</h3>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"At its core, health financing constitutes a simple but integral function of a health system: raising and spending money on health care."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"En esencia, el financiamiento de la salud es una función simple pero integral del sistema de salud: recaudar y gastar dinero en atención de salud."</p></div>
+  </div>
+  <p>El marco de Kutzin (2001) descompone el financiamiento en el <b>flujo del dinero</b>, con tres subfunciones más una cuarta transversal:</p>
+  <ul class="neo">
+    <li><b>Recaudación de ingresos (revenue raising):</b> cómo entra el dinero — pago de bolsillo en el punto de uso, o fondos prepagados (impuestos y/o cotizaciones de seguro).</li>
+    <li><b>Mancomunación (pooling):</b> acumular fondos prepagados para comprar servicios a nombre de una población. Define <b>quién se beneficia</b>; permite redistribuir (los sanos subsidian a los enfermos). Puede haber un pool único o varios, con ajuste por riesgo.</li>
+    <li><b>Compra (purchasing):</b> usar los fondos para pagar a los proveedores. Puede ser <b>pasiva</b> (pagar sin mirar desempeño) o <b>estratégica</b> (ligar el pago al desempeño o a las necesidades de la población).</li>
+    <li><b>Gobernanza del financiamiento:</b> las decisiones normativas — <b>cobertura</b> (quién, qué y cuánto se cubre) y la <b>gestión financiera pública (PFM)</b>.</li>
+  </ul>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"Moving to more active, or strategic, purchasing implies that funds that are allocated to a provider are, at least in part, linked to aspects of their performance or the health needs of the population they serve."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"Avanzar hacia una compra más activa, o estratégica, implica que los fondos asignados a un proveedor estén ligados, al menos en parte, a aspectos de su desempeño o a las necesidades de salud de la población que atiende."</p></div>
+  </div>
+  <p>La <b>cobertura</b> se visualiza con el <b>"cubo de la CUS"</b>: tres dimensiones —<b>población</b> cubierta, <b>servicios</b> cubiertos y <b>protección financiera</b> (cuánto se paga de bolsillo)—. Un sistema puede cubrir "a todos" en el papel, pero si no recauda lo suficiente, aparecen listas de espera, canastas estrechas o copagos prohibitivos.</p>
+  <div class="idea"><b>Insight clave.</b> El libro desecha la vieja etiqueta "sistema de impuestos vs. seguro social": <mark>no dice nada de cómo se recauda, mancomuna o gasta el dinero</mark>. Lo que importa son las subfunciones, no el rótulo.</div>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>El financiamiento es el <b>sistema circulatorio</b>: la mancomunación es la solidaridad (los sanos "subsidian" a los enfermos, como un fondo común). La compra <b>estratégica</b> es pagar por <b>resultados y valor</b>, no por volumen de sesiones. Y el pago de bolsillo alto es un <b>torniquete</b>: corta el acceso de quien menos puede pagar su rehabilitación.</p></div>
+  <p class="src">Fuente: Papanicolas et al. (2022), Cap. 6 (6.1–6.3; marco de Kutzin, Fig. 6.1; cubo CUS, Fig. 6.3).</p>
+</section>
+
+<section class="mod" id="d2-prest" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Prestación de servicios (Cap. 7)</span> Donde todo converge</h3>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"the combination of inputs into a production process that takes place in a particular organizational setting and that leads to the delivery of a series of interventions."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"la combinación de insumos en un proceso de producción que ocurre en un entorno organizacional particular y que conduce a la entrega de una serie de intervenciones."</p></div>
+  </div>
+  <p>La prestación es, a la vez, una función <b>y</b> el resultado de las otras tres: refleja cómo funcionan gobernanza, financiamiento y recursos. Se divide en tres subfunciones, más su propia gobernanza (autoridad de decisión, integración de servicios y aseguramiento de calidad):</p>
+  <ul class="neo">
+    <li><b>Salud pública:</b> enfoque colectivo para "mejorar la salud, prolongar la vida y mejorar la calidad de vida de poblaciones enteras" (vigilancia, promoción, protección).</li>
+    <li><b>Atención primaria:</b> el <b>primer punto de contacto</b> para problemas comunes e inespecíficos; cercana, accesible y resolutiva.</li>
+    <li><b>Atención especializada:</b> secundaria (hospitales locales) y terciaria (alta complejidad regional/nacional).</li>
+  </ul>
+  <p>El libro distingue servicios <b>personales</b> y <b>no personales</b>. Los personales se consumen directamente e incluyen lo preventivo, diagnóstico, terapéutico o <b>rehabilitador</b> —es decir, la rehabilitación es, en este marco, una prestación de servicios personal—.</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"the rising burden of chronic disease requires a different model of care, away from a dependence on hospital-based episodic delivery, towards one that offers some specialist care in the community… to increase accessibility of services, enhance continuity of care and service responsiveness, and, potentially, reduce costs."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"la creciente carga de enfermedad crónica exige un modelo de atención distinto, que se aleje de la dependencia de la atención hospitalaria episódica y avance hacia uno que ofrezca algo de atención especializada en la comunidad… para aumentar la accesibilidad, mejorar la continuidad y la capacidad de respuesta y, potencialmente, reducir los costos."</p></div>
+  </div>
+  <p>Para evaluar la calidad, el libro recurre a <b>Donabedian</b> —<b>estructura → proceso → resultado</b>— y a seis dimensiones: efectividad, seguridad, experiencia del usuario, acceso, equidad y eficiencia.</p>
+  <div class="idea"><b>Insight clave.</b> La prestación es el <mark>embudo donde converge todo el sistema</mark>: un mal resultado en el box puede venir de gobernanza, plata o recursos. Y la tendencia que el libro describe —<b>llevar atención a la comunidad para los crónicos</b>— es exactamente el terreno de la rehabilitación comunitaria.</div>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Tu trabajo está <b>nombrado literalmente</b> en el marco: la rehabilitación es un "servicio de salud personal… rehabilitador". Donabedian es tu día a día: una buena <b>estructura</b> (box, equipo, insumos) hace más probable un buen <b>proceso</b> (la terapia), y este, un buen <b>resultado</b> (funcionalidad). Y el giro hacia "atención en la comunidad" para crónicos es el argumento técnico de la rehabilitación de base comunitaria.</p></div>
+  <p class="src">Fuente: Papanicolas et al. (2022), Cap. 7 (7.1–7.4; definición de Murray &amp; Frenk; Donabedian, Box 7.2; seis dimensiones de calidad).</p>
+</section>
+
+<section class="mod" id="d2-enlaces" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Enlaces y aplicación</span> Cómo se usa el marco (y la resiliencia al COVID-19)</h3>
+  <p>El marco se lee en dos direcciones: de <b>izquierda a derecha</b> (de una función débil hacia las metas que afecta) o de <b>derecha a izquierda</b> (de un resultado malo hacia las funciones que lo explican). Hay solo <b>cuatro enlaces directos</b> función→meta: gobernanza→centrado en las personas; financiamiento→eficiencia; generación de recursos→eficiencia; y prestación→objetivos intermedios (acceso y calidad). El resto de los enlaces son <b>indirectos</b> y pasan por la prestación de servicios.</p>
+  <p>El libro aplica el marco a la <b>resiliencia</b> —la capacidad de prepararse, absorber, adaptarse y aprender de un shock— usando la <b>pandemia de COVID-19</b> como ejemplo. La Tabla 8.1 recorre cada función y subfunción y da ejemplos de respuesta:</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Función · subfunción</th><th>Área evaluada</th><th>Respuesta COVID-19 (ejemplo)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Gobernanza · política y visión</td><td>Colaboración multisectorial</td><td>Coordinar sectores para una política coherente (distanciamiento, aislamiento, cadenas de suministro)</td></tr>
+        <tr><td class="k">Gobernanza · voz de actores</td><td>Participación en las decisiones</td><td>Mecanismos para que gremios, niveles y pacientes aporten al plan de respuesta</td></tr>
+        <tr><td class="k">Gobernanza · información</td><td>Datos relevantes</td><td>Vigilancia que alerta cambios epidemiológicos y monitorea impacto en servicios</td></tr>
+        <tr><td class="k">Recursos · personal</td><td>Distribución/mix</td><td>Reasignar profesionales a nuevos roles/lugares según necesidad</td></tr>
+        <tr><td class="k">Recursos · equipamiento</td><td>Disponibilidad</td><td>Suficientes camas UCI; suficiente EPP para la primera línea</td></tr>
+        <tr><td class="k">Financiamiento · compra</td><td>Asignar según necesidad</td><td>Testeo según necesidad, no según capacidad de pago</td></tr>
+        <tr><td class="k">Prestación · salud pública</td><td>Efectividad</td><td>Testear-rastrear-aislar-apoyar, ligado a apoyo social y económico</td></tr>
+        <tr><td class="k">Prestación · at. primaria</td><td>Acceso</td><td>Mantener prevención, vacunación y cuidado de crónicos durante la crisis</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="idea"><b>Insight clave.</b> El marco no da respuestas automáticas: es un <b>mapa para investigar</b>. Un indicador malo (p. ej., mortalidad evitable alta) te dice <i>dónde empezar a mirar</i>, no la causa. En el ejemplo del libro, Lituania tenía peor mortalidad evitable que Finlandia, y el marco permite rastrear si el problema está en recursos, financiamiento o gobernanza.</div>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Usar el marco es como el <b>razonamiento clínico</b>: un resultado funcional pobre (la "meta") es la señal; recorres hacia atrás los "sistemas" (funciones) para encontrar qué falla. La resiliencia al COVID es tu plan de contingencia: qué tan bien sigue funcionando el servicio cuando llega un shock.</p></div>
+  <p class="src">Fuente: Papanicolas et al. (2022), Cap. 8 (8.2.2 enlaces; 8.3 casos; Tabla 8.1 COVID-19).</p>
+</section>
+
+<section class="mod" id="d2-hall">
+  <div class="modhead">
+    <div class="modnum">§2</div>
+    <div><h2>Hallazgos · Doc 2</h2><div class="modtag">10 ideas centrales con evidencia y aplicación</div></div>
+  </div>
+  <div class="find"><div class="ftop"><div class="fnum">1</div><div class="fttl">Demasiadas herramientas de evaluación confunden; hace falta un marco común</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"The diversity of descriptors is both a symptom and a cause of the confusion surrounding the precise purpose, scope and content of these activities" (Cap. 1).</dd>
+    <dt>Explicación</dt><dd>El HSPA Framework for UHC no inventa de cero: armoniza lo que ya existe.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Igual que tener diez escalas distintas para lo mismo: conviene un lenguaje común para poder comparar.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué instrumentos de evaluación conviven en tu red midiendo lo mismo con nombres distintos?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">2</div><div class="fttl">El sistema se define por la "intención primaria de mejorar la salud"</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">Definición de Murray &amp; Frenk / OMS 2000 (Cap. 2, Box 2.2).</dd>
+    <dt>Explicación</dt><dd>El límite elegido decide a quién se puede responsabilizar por los resultados.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Define de qué responde el equipo: ¿solo la atención o también el entorno?</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Dónde pondrías el límite para evaluar tu programa: estrecho o amplio?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">3</div><div class="fttl">El desempeño global es el producto del buen desempeño de cada función</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"the way to attain a high level of overall health system performance is to ensure that each individual health system function is performing at a high level" (Cap. 3).</dd>
+    <dt>Explicación</dt><dd>Por eso el marco desagrega cada función en subfunciones medibles.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Un buen resultado funcional depende de varios "sistemas"; mejorar uno solo rara vez basta.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Cuál de las cuatro funciones es el cuello de botella en tu nivel de atención?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">4</div><div class="fttl">Cuatro funciones, cuatro conjuntos de subfunciones</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">Gobernanza, financiamiento, generación de recursos y prestación (Cap. 3–7; glosario Box 8.1).</dd>
+    <dt>Explicación</dt><dd>Las subfunciones son el nivel donde de verdad se mide y se actúa.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>"Generación de recursos" incluye tu dotación de personal, boxes, equipos y fármacos.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué subfunción de "generación de recursos" limita más tu trabajo hoy?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">5</div><div class="fttl">Cinco metas: salud, personas, protección financiera + equidad y eficiencia</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">Cap. 3 (3.2.3) y Cap. 9 (Tabla 9.1 "Five health system goals").</dd>
+    <dt>Explicación</dt><dd>Equidad y eficiencia son transversales: cruzan todas las demás metas.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Evaluar solo "mejoró la función" ignora si fue equitativo, sostenible y respetuoso.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">De las cinco metas, ¿cuál mide peor tu servicio hoy?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">6</div><div class="fttl">Acceso y calidad: el puente hacia las metas</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"Access is placed to the left of quality... the population must first overcome the barriers... before any measure of quality is possible" (Cap. 3).</dd>
+    <dt>Explicación</dt><dd>Sin acceso, la calidad es irrelevante; calidad = efectividad + seguridad + experiencia.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Lista de espera y barrera de transporte son problemas de acceso antes que de calidad.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Tus usuarios fallan por acceso o por calidad? ¿Cómo lo distingues?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">7</div><div class="fttl">La gobernanza es la función habilitante; actúa a través de las demás</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"Governance is arguably the most important enabling function... a foundation and a lever for the resource generation, financing and service delivery functions" (Cap. 4).</dd>
+    <dt>Explicación</dt><dd>Su impacto es difícil de atribuir directo porque se despliega vía las otras funciones.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Una buena conducción se nota en que recursos, plata y atención se alinean.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Dónde ves (o no) que la conducción "aceite" las otras funciones en tu CESFAM?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">8</div><div class="fttl">Salud en todas las políticas: la gobernanza alcanza los determinantes</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">Subfunción "política y visión" + Caso 1 (vivienda, Nueva Zelanda), Cap. 4 y 8.</dd>
+    <dt>Explicación</dt><dd>La mejor intervención sanitaria a veces está fuera del sector salud.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Accesibilidad, vivienda y transporte determinan funcionalidad; exigen trabajo intersectorial.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué problema de tus usuarios se resolvería mejor con municipio o vivienda que con más sesiones?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">9</div><div class="fttl">El contexto condiciona: sin Estado de derecho, poco sirve pedir transparencia</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"if the quality of its democracy is poor... there is little point in trying to address transparency and participation in the health sector" (Cap. 3).</dd>
+    <dt>Explicación</dt><dd>Toda función se evalúa dentro del contexto político y económico del país.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Las metas de participación deben ser realistas según el contexto institucional.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué condición de contexto habilita o frena la participación en tu red?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">10</div><div class="fttl">El marco mide resiliencia frente a shocks como el COVID-19</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">Resiliencia = "prepare for, manage (absorb, adapt and transform) and learn from shocks" (Cap. 8, Caso 5; Tabla 8.1).</dd>
+    <dt>Explicación</dt><dd>Un shock golpea las cuatro funciones a la vez; el marco ayuda a ver dónde.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>La continuidad de la rehabilitación en pandemia fue un test de resiliencia de la prestación.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué función aguantó peor el shock del COVID en tu servicio?</dd></dl></div>
+</section>
+
+<section class="mod" id="d2-conc">
+  <div class="modhead"><div class="modnum">§3</div><div><h2>Conceptos clave · Doc 2</h2><div class="modtag">Inglés → Español · definición → relevancia TO/Kine</div></div></div>
+  <div class="tw"><table>
+    <thead><tr><th>Concepto (inglés)</th><th>Español</th><th>Definición según el documento</th><th>Relevancia TO/Kine</th></tr></thead>
+    <tbody>
+      <tr><td class="k">HSPA</td><td>Evaluación del desempeño del sistema de salud</td><td>Medir qué tan bien el sistema alcanza sus objetivos, ligando funciones a resultados.</td><td>Evaluación funcional, pero del sistema completo.</td></tr>
+      <tr><td class="k">UHC / CUS</td><td>Cobertura Universal de Salud</td><td>Que todas las personas accedan a servicios de calidad sin ruina financiera; horizonte del marco.</td><td>El "para qué" último de la rehabilitación pública.</td></tr>
+      <tr><td class="k">Functions</td><td>Funciones</td><td>Lo que el sistema hace: gobernanza, financiamiento, generación de recursos, prestación.</td><td>Los "sistemas" que producen la atención.</td></tr>
+      <tr><td class="k">Sub-functions</td><td>Subfunciones</td><td>Elementos de diseño y gestión dentro de cada función, medibles mediante áreas de evaluación.</td><td>El nivel donde se mide y se mejora.</td></tr>
+      <tr><td class="k">Boundaries</td><td>Límites del sistema</td><td>Qué actores y acciones entran; decide de qué se responsabiliza al sistema.</td><td>Hasta dónde llega tu responsabilidad.</td></tr>
+      <tr><td class="k">Intermediate objectives</td><td>Objetivos intermedios</td><td>Acceso y calidad: el puente entre funciones y metas finales.</td><td>Que la persona llegue y que la atención sea buena.</td></tr>
+      <tr><td class="k">People-centredness</td><td>Centrado en las personas</td><td>Responder a necesidades médicas y no médicas; voz, elección, coproducción.</td><td>Eje persona-ocupación de la TO.</td></tr>
+      <tr><td class="k">Financial protection</td><td>Protección financiera</td><td>Proteger de gasto catastrófico o empobrecedor por enfermedad.</td><td>Que rehabilitarse no arruine a la familia.</td></tr>
+      <tr><td class="k">Resource generation</td><td>Generación de recursos</td><td>Crear insumos: personal, infraestructura y equipos, fármacos.</td><td>Tu dotación, boxes, equipos y materiales.</td></tr>
+      <tr><td class="k">Governance of…</td><td>Gobernanza de…</td><td>Decisiones y reglas específicas de una función (del financiamiento, de los recursos, de la prestación).</td><td>Cómo se gobierna, p. ej., la planificación del personal.</td></tr>
+      <tr><td class="k">Amenable mortality</td><td>Mortalidad evitable</td><td>Muertes que no deberían ocurrir con atención oportuna y de calidad; indicador de efectividad.</td><td>Señal de dónde falla acceso o calidad.</td></tr>
+      <tr><td class="k">Pooling</td><td>Mancomunación</td><td>Acumular fondos prepagados para comprar servicios por una población; define quién se beneficia y permite redistribuir.</td><td>Solidaridad: el fondo común subsidia a quien enferma.</td></tr>
+      <tr><td class="k">Strategic purchasing</td><td>Compra estratégica</td><td>Ligar el pago al proveedor con su desempeño o las necesidades de la población (vs. compra pasiva).</td><td>Pagar por resultados y valor, no por volumen.</td></tr>
+      <tr><td class="k">UHC cube</td><td>Cubo de la CUS</td><td>Cobertura en tres dimensiones: población, servicios y protección financiera.</td><td>Mapa de qué falta cubrir y para quién.</td></tr>
+      <tr><td class="k">Primary care</td><td>Atención primaria</td><td>Primer punto de contacto para problemas comunes; cercana, accesible, resolutiva.</td><td>El nivel donde más se juega la rehabilitación.</td></tr>
+      <tr><td class="k">Personal health service</td><td>Servicio de salud personal</td><td>Servicio consumido directamente: preventivo, diagnóstico, terapéutico o rehabilitador.</td><td>La rehabilitación entra aquí, por definición.</td></tr>
+      <tr><td class="k">Donabedian</td><td>Estructura–proceso–resultado</td><td>Modelo de calidad: buena estructura → buen proceso → buen resultado.</td><td>Box y equipo → terapia → funcionalidad.</td></tr>
+      <tr><td class="k">Resilience</td><td>Resiliencia</td><td>Capacidad de prepararse, absorber, adaptarse y aprender de un shock.</td><td>Continuidad del servicio ante crisis.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ====================== DOC 3 ====================== -->
+<section class="mod" id="doc3">
+  <div class="modhead">
+    <div class="modnum">03</div>
+    <div>
+      <h2>Clasificar los sistemas de salud de la UE</h2>
+      <div class="modtag">Políticas y Administración · Ferreira, Tavares, Quintal y Santana, 2018 · BMC Health Services Research</div>
+    </div>
+  </div>
+
+  <div class="card escena">
+    <h4><span class="dot"></span>Ficha del documento</h4>
+    <dl class="ficha">
+      <dt>Título</dt><dd><i>EU health systems classification: a new proposal from EURO-HEALTHY</i> (Clasificación de los sistemas de salud de la UE: una nueva propuesta de EURO-HEALTHY).</dd>
+      <dt>Autores</dt><dd>Pedro Lopes Ferreira, Aida Isabel Tavares, Carlota Quintal y Paula Santana (Universidad de Coimbra, Portugal).</dd>
+      <dt>Fuente</dt><dd><i>BMC Health Services Research</i> (2018) 18:511. Tipo: Artículo de investigación (con datos y estadística).</dd>
+      <dt>Tema central</dt><dd>Agrupar los 28 sistemas de salud de la UE en <b>clústeres homogéneos</b> usando el marco de funciones de la OMS y análisis estadístico.</dd>
+      <dt>Propósito</dt><dd>Ofrecer una tipología simple y actualizada que permita <b>comparar</b> características y desempeño, y orientar política dentro de cada grupo.</dd>
+    </dl>
+  </div>
+
+  <div class="idea">💡 <b>Mapa en una frase.</b> Con tres funciones de la OMS —<b>provisión, generación de recursos y financiamiento</b>— y dos técnicas estadísticas (análisis <b>factorial</b> + de <b>clúster</b>), los autores agrupan los 28 países de la UE en <b>cinco clústeres</b>. Clasificar no es un fin: es una herramienta para comparar y aprender entre sistemas parecidos.</div>
+</section>
+
+<section class="mod" id="d3-porque" style="border-top:none;padding-top:10px;margin-top:10px">
+  <div class="modnum" style="width:auto;height:auto;padding:4px 12px;border-radius:9px;font-size:.8rem;display:inline-block">§1</div>
+  <h3 class="sub"><span class="pin">Por qué y cómo</span> Clasificar lo complejo</h3>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"Classifying the EU health systems is important for three main reasons: first, it is a rational way to label what is complex; second, classification across health systems allows for international comparisons of not only their characteristics but also their performance; finally, health system classification enables policy assessments and recommendations to be made within each cluster."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"Clasificar los sistemas de salud de la UE es importante por tres razones: primero, es una forma racional de etiquetar lo que es complejo; segundo, la clasificación entre sistemas permite comparaciones internacionales no solo de sus características, sino también de su desempeño; por último, la clasificación permite hacer evaluaciones de política y recomendaciones dentro de cada clúster."</p></div>
+  </div>
+  <p>El marco de base es el de la OMS (2000), que propone cuatro funciones: <b>provisión de servicios</b>, <b>generación de recursos</b>, <b>financiamiento</b> y <b>rectoría (stewardship)</b>. Los autores operacionalizan tres de ellas con indicadores concretos (variables <i>proxy</i>):</p>
+  <ul class="neo">
+    <li><b>Provisión (HD):</b> altas hospitalarias por diabetes, hipertensión o asma por 100.000 hab.</li>
+    <li><b>Recursos (MD):</b> médicos por 100.000 hab.</li>
+    <li><b>Financiamiento (THE, THEG, OOP):</b> gasto sanitario total, gasto público y <b>pago de bolsillo</b> (% del gasto total).</li>
+  </ul>
+  <div class="idea"><b>Insight clave.</b> El <b>pago de bolsillo (OOP)</b> es un indicador regresivo: puede ser una <mark>barrera de acceso</mark>. Por eso desglosar el gasto total en público vs. de bolsillo dice mucho sobre la equidad del sistema.</div>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Clasificar sistemas de salud es como clasificar <b>perfiles funcionales o diagnósticos</b>: permite comparar y agrupar casos parecidos, pero no reemplaza el análisis del contexto de cada persona. Dos países "del Sur" se parecen en el papel, igual que dos pacientes con el mismo diagnóstico, pero cada uno necesita mirada propia.</p></div>
+  <p class="src">Fuente: Ferreira et al. (2018), "Background" y "Methods / Data and variables" (Tabla 2).</p>
+</section>
+
+<section class="mod" id="d3-metodo" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Método</span> Factorial + clúster, en tres pasos</h3>
+  <p>El análisis (datos de 2012, Eurostat y OMS) siguió tres pasos:</p>
+  <div class="pasos" style="counter-reset:p">
+    <div class="paso" style="position:relative;padding:0 0 18px 20px;border-left:2px dashed rgba(120,160,220,.22);margin-left:8px"><h4 style="color:#fff;margin:0 0 6px">1 · Análisis factorial</h4><p style="margin:0">Con rotación varimax, buscó <b>3 factores</b> que resumieran los indicadores. Pasó los controles (KMO = 0,522; test de Bartlett p &lt; 0,001) y explicó el <b>92%</b> de la varianza. Los tres factores coinciden con las tres funciones: <b>financiamiento</b>, <b>recursos</b> y <b>provisión</b>.</p></div>
+    <div class="paso" style="position:relative;padding:0 0 18px 20px;border-left:2px dashed rgba(120,160,220,.22);margin-left:8px"><h4 style="color:#fff;margin:0 0 6px">2 · Análisis de clúster</h4><p style="margin:0">Con los 3 factores, un método jerárquico (Ward, distancia euclidiana) agrupó los países. Se eligieron <b>5 clústeres</b> por ser el número que mejor reflejaba la realidad y permitía comparar.</p></div>
+    <div class="paso" style="position:relative;padding:0 0 4px 20px;border-left:2px solid transparent;margin-left:8px"><h4 style="color:#fff;margin:0 0 6px">3 · Descripción</h4><p style="margin:0">Se caracterizó cada clúster con variables socioeconómicas (PIB, desempleo, deuda) y de resultado en salud (esperanza de vida, mortalidad prematura, mortalidad infantil, AVAD/DALY).</p></div>
+  </div>
+  <p class="src">Fuente: Ferreira et al. (2018), "Statistical analysis" y "Results" (Tablas 5 y 6).</p>
+</section>
+
+<section class="mod" id="d3-clusters" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Resultado</span> Los cinco clústeres</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Clúster</th><th>Rasgo distintivo (según los factores)</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Austria–Alemania</td><td>Valores altos y positivos en las tres funciones; buenos indicadores socioeconómicos y de salud.</td></tr>
+      <tr><td class="k">Centro y Norte</td><td>Financiamiento fuerte, pero provisión y generación de recursos más débiles; resultados en salud ligeramente mejores que Austria-Alemania.</td></tr>
+      <tr><td class="k">Países del Sur</td><td>Financiamiento y provisión frágiles, pero fuerte generación de recursos; alto desempleo y deuda; buenos resultados de salud pese a todo.</td></tr>
+      <tr><td class="k">Este 'A'</td><td>Peores cifras en salud; bajo financiamiento y escasa protección financiera; algo de dinamismo económico (crecimiento del PIB).</td></tr>
+      <tr><td class="k">Este 'B'</td><td>Similar al Este 'A', pero se separa por la función de <b>provisión</b> (valores negativos); mayor PIB per cápita que el 'A' pero menor crecimiento.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los autores son explícitos sobre una limitación central: los indicadores son sobre todo de <b>oferta</b>.</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"The indicators are mainly associated with the supply side, which implies that the classification proposed here is grouping countries according to their health system supply structures."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"Los indicadores están asociados principalmente al lado de la oferta, lo que implica que la clasificación propuesta agrupa a los países según las estructuras de oferta de su sistema de salud."</p></div>
+  </div>
+  <div class="trampa card"><h4><span class="dot"></span>Cautela necesaria</h4><p>Las etiquetas geográficas (Sur, Este) <b>no implican</b> que la geografía explique el sistema: son solo para identificar. Y el análisis factorial "no da una solución única": depende de las variables y del número de factores elegidos. Comparar desempeño entre clústeres exige cuidado, porque costo y calidad distorsionan.</p></div>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Un clúster es como un <b>grupo de perfil funcional</b>: útil para diseñar programas estándar y comparar, pero peligroso si lo tomas como destino. El país "del Sur" con buenos resultados pese a financiamiento frágil es como el paciente que funciona mejor de lo que su diagnóstico predeciría: el contexto y los recursos propios importan.</p></div>
+  <p class="src">Fuente: Ferreira et al. (2018), "Results / Discussion / Limitations" (Fig. 1; Tablas 7 y 8).</p>
+</section>
+
+<section class="mod" id="d3-hall">
+  <div class="modhead"><div class="modnum">§2</div><div><h2>Hallazgos · Doc 3</h2><div class="modtag">8 ideas centrales</div></div></div>
+  <div class="find"><div class="ftop"><div class="fnum">1</div><div class="fttl">Clasificar sirve para tres cosas: etiquetar, comparar y recomendar</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"a rational way to label what is complex... international comparisons... policy assessments and recommendations... within each cluster" (Background).</dd>
+    <dt>Explicación</dt><dd>La tipología es un medio para el aprendizaje entre pares, no un fin.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Agrupar casos o centros parecidos permite compartir soluciones.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Con qué CESFAM "parecido" compararías el tuyo para aprender?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">2</div><div class="fttl">La clasificación se apoya en el marco de funciones de la OMS</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">Provisión, generación de recursos, financiamiento, rectoría (Conceptual framework).</dd>
+    <dt>Explicación</dt><dd>Conecta directo con el Doc 2: las mismas funciones ordenan el análisis.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Un vocabulario común (funciones) permite comparar sistemas muy distintos.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Reconoces las cuatro funciones de la OMS en tu propio sistema?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">3</div><div class="fttl">Tres factores explican el 92% de la variación</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"three factors... able to explain 92% of the total variance" (Results).</dd>
+    <dt>Explicación</dt><dd>Financiamiento, recursos y provisión resumen bien los indicadores.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>El análisis factorial reduce muchas variables a pocas dimensiones interpretables.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">Si resumieras tu servicio en 3 dimensiones, ¿cuáles serían?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">4</div><div class="fttl">El pago de bolsillo (OOP) es una barrera de acceso regresiva</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"direct payments are a regressive mode of financing and can thus act as relevant barriers to access" (Methods).</dd>
+    <dt>Explicación</dt><dd>Mucho gasto de bolsillo golpea más a los pobres y frena el acceso.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Copagos altos pueden alejar a quien más necesita rehabilitación.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué costos de bolsillo enfrentan tus usuarios para completar su tratamiento?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">5</div><div class="fttl">Buenos resultados pese a financiamiento frágil: el caso del Sur</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">El clúster "Southern countries" tiene financiamiento frágil pero buenos resultados de salud (Discussion).</dd>
+    <dt>Explicación</dt><dd>El desempeño no se explica solo por el dinero; hay otros factores.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Un servicio con pocos recursos puede lograr buenos resultados con buena organización.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué logra tu equipo "a pesar de" los recursos disponibles?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">6</div><div class="fttl">Las etiquetas geográficas no explican el sistema</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"The clusters labels do not indicate any correlation between geographical positioning and health system characteristics" (Results).</dd>
+    <dt>Explicación</dt><dd>Los nombres son solo para identificar, no una teoría causal.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Cuidado con que una etiqueta se vuelva un prejuicio sobre el caso.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Alguna etiqueta ("rural", "vulnerable") sesga cómo miras a tus usuarios?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">7</div><div class="fttl">La clasificación es sobre todo de oferta (supply side)</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"The indicators are mainly associated with the supply side" (Limitations).</dd>
+    <dt>Explicación</dt><dd>Mide estructuras de oferta, no tanto demanda ni calidad percibida.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Tener muchos boxes y profesionales no garantiza que la atención sea buena o usada.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué del "lado de la demanda" quedaría fuera si clasificaras tu red solo por oferta?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">8</div><div class="fttl">El método tiene supuestos: no da una solución única</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"the results from factor analysis may be subjective... it does not yield a unique solution" (Limitations).</dd>
+    <dt>Explicación</dt><dd>El número de factores y variables es una decisión del analista.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Toda clasificación o puntaje depende de cómo se construyó: léelo con criterio.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué decisiones metodológicas hay detrás de las escalas que usas a diario?</dd></dl></div>
+</section>
+
+<section class="mod" id="d3-conc">
+  <div class="modhead"><div class="modnum">§3</div><div><h2>Conceptos clave · Doc 3</h2><div class="modtag">Inglés → Español · definición → relevancia TO/Kine</div></div></div>
+  <div class="tw"><table>
+    <thead><tr><th>Concepto (inglés)</th><th>Español</th><th>Definición según el documento</th><th>Relevancia TO/Kine</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Factor analysis</td><td>Análisis factorial</td><td>Técnica que resume muchos indicadores en pocos factores (aquí, 3 = las funciones).</td><td>Reducir muchas mediciones a pocas dimensiones.</td></tr>
+      <tr><td class="k">Cluster analysis</td><td>Análisis de clúster</td><td>Agrupa objetos similares entre sí y distintos de otros grupos (aquí, 5 clústeres).</td><td>Agrupar casos o centros parecidos.</td></tr>
+      <tr><td class="k">KMO / Bartlett</td><td>Pruebas de adecuación</td><td>Confirman que los datos sirven para el análisis factorial (KMO=0,522; Bartlett p&lt;0,001).</td><td>Chequeos previos de validez del método.</td></tr>
+      <tr><td class="k">Varimax rotation</td><td>Rotación varimax</td><td>Método que hace los factores más interpretables.</td><td>Ordenar los resultados para leerlos mejor.</td></tr>
+      <tr><td class="k">Dendrogram</td><td>Dendrograma</td><td>Árbol que muestra cómo se van agrupando los países.</td><td>Visualizar jerarquías de agrupación.</td></tr>
+      <tr><td class="k">THE / THEG / OOP</td><td>Gasto total / público / de bolsillo</td><td>Indicadores de la función de financiamiento; OOP es regresivo y barrera de acceso.</td><td>Quién paga la atención y cómo pesa en el bolsillo.</td></tr>
+      <tr><td class="k">Supply side</td><td>Lado de la oferta</td><td>Estructuras que proveen la atención (camas, médicos, gasto); foco de esta clasificación.</td><td>Capacidad instalada vs. uso real.</td></tr>
+      <tr><td class="k">DALY</td><td>AVAD (años de vida ajustados por discapacidad)</td><td>Suma de años perdidos por muerte prematura y vividos con discapacidad; carga de enfermedad.</td><td>Medida que integra mortalidad y discapacidad.</td></tr>
+      <tr><td class="k">Stewardship</td><td>Rectoría</td><td>Función de conducción del sistema (la cuarta función de la OMS).</td><td>La conducción del sistema (ver Doc 1 y 2).</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ====================== DOC 4 ====================== -->
+<section class="mod" id="doc4">
+  <div class="modhead">
+    <div class="modnum">04</div>
+    <div>
+      <h2>La gobernanza como un triángulo de reglas</h2>
+      <div class="modtag">Políticas y Administración · Seye Abimbola, 2020 · BMJ Global Health</div>
+    </div>
+  </div>
+
+  <div class="card escena">
+    <h4><span class="dot"></span>Ficha del documento</h4>
+    <dl class="ficha">
+      <dt>Título</dt><dd><i>Health system governance: a triangle of rules</i> (La gobernanza del sistema de salud: un triángulo de reglas).</dd>
+      <dt>Autor</dt><dd>Seye Abimbola (Universidad de Sídney; The George Institute for Global Health). Es, además, editor jefe de <i>BMJ Global Health</i>.</dd>
+      <dt>Fuente</dt><dd><i>BMJ Global Health</i> 2020;5:e003598. Tipo: Ensayo editorial.</dd>
+      <dt>Tema central</dt><dd>Complementar el "triángulo de personas" del Doc 1 con un <b>"triángulo de reglas"</b>: las reglas que las personas hacen, cambian, vigilan y hacen cumplir.</dd>
+      <dt>Propósito</dt><dd>Dar un lenguaje para analizar <i>por qué</i> la gobernanza funciona o falla, mirando las reglas y no solo a los actores. Inspirado en el marco IAD de Elinor Ostrom.</dd>
+    </dl>
+  </div>
+
+  <div class="idea">💡 <b>Mapa en una frase.</b> Si el Doc 1 mira <b>quiénes</b> gobiernan (personas), este mira <b>con qué reglas</b>. Hay tres niveles de reglas —<b>operacionales</b> (el día a día), <b>colectivas</b> (la comunidad cercana) y <b>constitucionales</b> (el gobierno, a distancia)— y lo que de verdad pasa (reglas-en-uso) suele diferir de lo que dice el papel (reglas-en-forma).</div>
+</section>
+
+<section class="mod" id="d4-dos" style="border-top:none;padding-top:10px;margin-top:10px">
+  <div class="modnum" style="width:auto;height:auto;padding:4px 12px;border-radius:9px;font-size:.8rem;display:inline-block">§1</div>
+  <h3 class="sub"><span class="pin">Dos triángulos</span> De personas a reglas</h3>
+  <p>Abimbola parte del "triángulo de personas" de Bigdeli et al. (el Doc 1) y argumenta que un solo triángulo no basta: igual que en la psicoterapia de Malan hacían falta dos triángulos, aquí se necesita un segundo —el de reglas— para capturar la complejidad. Redefine la gobernanza de forma concreta:</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"making, changing, monitoring and enforcing the formal and informal rules that govern collective action and decision making in a system."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"hacer, cambiar, vigilar y hacer cumplir las reglas formales e informales que gobiernan la acción colectiva y la toma de decisiones en un sistema."</p></div>
+  </div>
+  <div class="idea"><b>Insight clave.</b> El "triángulo de reglas" pone la <b>información</b> a la misma altura que la rendición de cuentas, y la <b>estructura</b> (las reglas) a la altura de la agencia (las personas). La misma persona puede ocupar distintos nodos según las reglas que influye o que la influyen.</div>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Las "personas" son tu equipo; las "reglas" son los protocolos, normas y costumbres que determinan cómo trabajan. Cambiar personas sin cambiar reglas (pedir "más voluntad") suele fallar; a veces es más eficaz rediseñar la regla (el flujo, el horario, el registro) que exigir a la gente.</p></div>
+  <p class="src">Fuente: Abimbola (2020), "Introduction" y "The triangle of persons / rules".</p>
+</section>
+
+<section class="mod" id="d4-niveles" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Tres niveles de reglas</span> Operacional · colectivo · constitucional</h3>
+  <div class="card"><h4><span class="dot" style="background:var(--cy);box-shadow:0 0 12px var(--cy)"></span>Reglas operacionales</h4><p>Emergen de las decisiones individuales y del mercado (oferta y demanda). Rigen el día a día: cómo la gente busca, usa y provee servicios. Son influidas por las colectivas y las constitucionales.</p></div>
+  <div class="card"><h4><span class="dot" style="background:var(--vi);box-shadow:0 0 12px var(--vi)"></span>Reglas colectivas</h4><p>Las hacen entidades "cercanas al terreno", formales o informales: comités de salud comunitarios, grupos religiosos o de mujeres, gremios locales, un municipio pequeño. Modulan lo operacional.</p></div>
+  <div class="card"><h4><span class="dot" style="background:var(--mg);box-shadow:0 0 12px var(--mg)"></span>Reglas constitucionales</h4><p>Las hacen, típicamente a distancia, los gobiernos y entidades de gran escala. Determinan <i>quién</i> puede hacer las reglas operacionales y colectivas, y en qué términos.</p></div>
+  <p>El punto más potente del ensayo es la brecha entre lo escrito y lo real:</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"The rules-in-use (de facto rules) at the operational level may diverge significantly from rules-in-form (de jure rules) at the constitutional level. An important mediator of that gap is actors at the collective level."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"Las reglas-en-uso (de facto) en el nivel operacional pueden diferir significativamente de las reglas-en-forma (de jure) del nivel constitucional. Un mediador importante de esa brecha son los actores del nivel colectivo."</p></div>
+  </div>
+  <p>Su ejemplo: el Ministerio fija horario de atención 09:00–17:00 (regla constitucional), pero en día de feria las mujeres necesitan vacunar a sus hijos a las 07:00. Si el nivel colectivo (el consejo de jefes) está ausente, la regla-en-uso dependerá solo de la relación entre trabajadores y usuarios en el terreno.</p>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>El horario 09:00–17:00 vs. las 07:00 del día de feria es <b>tu box</b>: el protocolo oficial (regla-en-forma) dice una cosa, pero lo que de verdad ocurre con los usuarios (regla-en-uso) es otra. Entender esa brecha —y quién la media— explica por qué un programa "bien diseñado" no se usa.</p></div>
+  <p class="src">Fuente: Abimbola (2020), "The triangle of rules" (reglas operacionales, colectivas, constitucionales).</p>
+</section>
+
+<section class="mod" id="d4-atributos" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">Cuatro atributos</span> Cómo usar el triángulo de reglas</h3>
+  <ul class="neo">
+    <li><b>1. De abajo hacia arriba:</b> el análisis empieza en lo operacional, donde las reglas-en-forma se vuelven reglas-en-uso. Pregunta: ¿qué reglas se usan realmente aquí, y de dónde vienen?</li>
+    <li><b>2. En equilibrio dinámico:</b> los niveles se compensan. Cuando uno falla, otro puede asumir su rol. Las reglas cumplen tres fines: proveer bienes públicos, definir y proteger derechos, y facilitar el intercambio social.</li>
+    <li><b>3. Efecto de distancia y escala:</b> la distancia entre el nivel constitucional y el operacional, y el número de unidades a gobernar, condicionan la eficacia. Descentralizar puede mejorar o empeorar (ej.: "recentralización" tras descentralizar hospitales).</li>
+    <li><b>4. Efecto de concentración:</b> el poder de hacer reglas puede concentrarse (un proveedor privado sin contrapeso) o dispersarse (un directorio comunitario con gobernanza constitucional efectiva).</li>
+  </ul>
+  <div class="idea"><b>Insight clave.</b> Cuando el nivel constitucional es débil, crecen los roles del colectivo y lo operacional. A veces conviene <mark>fortalecer a los actores colectivos</mark> (comités locales) para que hagan y hagan cumplir reglas que sí pueden vigilar de cerca.</div>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>La "distancia y escala" explica por qué el Servicio de Salud regional no puede micro-gestionar cada box: está lejos y son muchos. Empoderar al equipo local (nivel colectivo) para fijar sus propias reglas de funcionamiento suele dar mejor resultado que una norma única dictada a distancia.</p></div>
+  <p class="src">Fuente: Abimbola (2020), "Using the triangle of rules" (atributos 1–4).</p>
+</section>
+
+<section class="mod" id="d4-hall">
+  <div class="modhead"><div class="modnum">§2</div><div><h2>Hallazgos · Doc 4</h2><div class="modtag">9 ideas centrales</div></div></div>
+  <div class="find"><div class="ftop"><div class="fnum">1</div><div class="fttl">Un solo triángulo no basta: personas + reglas</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"One triangle is not enough. The 'triangle of rules'... is more useful" (Conclusion).</dd>
+    <dt>Explicación</dt><dd>El de personas mira la agencia; el de reglas mira la estructura que la habilita o constriñe.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Para cambiar una práctica, mira actores Y reglas, no solo "a quién convencer".</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Un problema de tu equipo es de personas o de reglas?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">2</div><div class="fttl">Gobernar es hacer, cambiar, vigilar y hacer cumplir reglas</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"making, changing, monitoring and enforcing the formal and informal rules" (Introduction).</dd>
+    <dt>Explicación</dt><dd>Definición concreta y "accionable" de gobernanza (responde a la crítica del Doc 1).</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Una regla sin vigilancia ni cumplimiento es letra muerta.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Cuál de esos cuatro verbos falla más en las reglas de tu servicio?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">3</div><div class="fttl">Tres niveles: operacional, colectivo, constitucional</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">Inspirado en el marco IAD de Ostrom ("three levels of rules").</dd>
+    <dt>Explicación</dt><dd>Cada nivel determina quién puede hacer reglas en el nivel inferior.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Ubica dónde se decide realmente cada cosa de tu práctica.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿En qué nivel se decide el horario de tu box?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">4</div><div class="fttl">Reglas-en-uso ≠ reglas-en-forma</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"rules-in-use (de facto)... may diverge significantly from rules-in-form (de jure)" (The triangle of rules).</dd>
+    <dt>Explicación</dt><dd>Lo escrito y lo real difieren; el nivel colectivo media esa brecha.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>El protocolo oficial vs. lo que pasa en el box todos los días.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Dónde es mayor la brecha entre protocolo y práctica en tu CESFAM?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">5</div><div class="fttl">Los niveles se compensan en equilibrio dinámico</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"When one level of governance fails... can be assuaged or compensated for by governance at another level" (Rules in dynamic balance).</dd>
+    <dt>Explicación</dt><dd>Si el centro falla, el nivel local puede asumir; y viceversa.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Cuando la autoridad central no responde, el equipo local improvisa reglas.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué regla asumió tu equipo porque "arriba" no la resolvía?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">6</div><div class="fttl">Las reglas cumplen tres fines</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">Proveer bienes públicos, definir y proteger derechos, facilitar el intercambio social (Dynamic balance).</dd>
+    <dt>Explicación</dt><dd>Marco para clasificar qué hace cada regla.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Una norma de accesibilidad protege un derecho; una de agenda facilita el intercambio.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué fin cumple la última regla que cambiaron en tu servicio?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">7</div><div class="fttl">Distancia y escala condicionan la gobernanza</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">Casos de descentralización de hospitales (recentralización) y de APS (mejora) (Distance and scale).</dd>
+    <dt>Explicación</dt><dd>Gobernar de lejos y a muchas unidades diluye la eficacia.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Lo local se gestiona mejor cerca; lo central, a distancia, pierde detalle.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué decisión mejoraría si se tomara más cerca del terreno?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">8</div><div class="fttl">Fortalecer el nivel colectivo cuando el centro es débil</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"it may be more effective to strengthen collective actors to make new rules... they can monitor and enforce" (Analysed from the bottom up).</dd>
+    <dt>Explicación</dt><dd>Los actores cercanos pueden vigilar reglas que el centro no alcanza.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Un comité local empoderado sostiene reglas que una norma lejana no logra.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué instancia colectiva local podría hacerse cargo de una regla hoy incumplida?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">9</div><div class="fttl">Todos los marcos son parciales; algunos son útiles</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"all frameworks are partial, but some are useful" (Conclusion).</dd>
+    <dt>Explicación</dt><dd>Humildad epistémica: un modelo simplifica, no agota la realidad.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Usa marcos y escalas como herramientas, no como verdades absolutas.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué deja fuera el marco que más usas en tu práctica?</dd></dl></div>
+</section>
+
+<section class="mod" id="d4-conc">
+  <div class="modhead"><div class="modnum">§3</div><div><h2>Conceptos clave · Doc 4</h2><div class="modtag">Inglés → Español · definición → relevancia TO/Kine</div></div></div>
+  <div class="tw"><table>
+    <thead><tr><th>Concepto (inglés)</th><th>Español</th><th>Definición según el documento</th><th>Relevancia TO/Kine</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Triangle of rules</td><td>Triángulo de reglas</td><td>Las reglas que las personas hacen, cambian, vigilan y hacen cumplir, en tres niveles.</td><td>Mirar las normas, no solo a los actores.</td></tr>
+      <tr><td class="k">Operational rules</td><td>Reglas operacionales</td><td>Rigen el día a día; emergen de decisiones individuales y del mercado.</td><td>Cómo funciona realmente el box.</td></tr>
+      <tr><td class="k">Collective rules</td><td>Reglas colectivas</td><td>Las hacen entidades cercanas al terreno (comités, gremios locales, municipio pequeño).</td><td>Consejos locales, COSOC, comités de salud.</td></tr>
+      <tr><td class="k">Constitutional rules</td><td>Reglas constitucionales</td><td>Las hace el gobierno a distancia; definen quién hace las demás reglas.</td><td>Normas del MINSAL / Servicio de Salud.</td></tr>
+      <tr><td class="k">Rules-in-use / in-form</td><td>Reglas-en-uso / en-forma</td><td>Lo que de facto se hace vs. lo que de jure está escrito.</td><td>Práctica real vs. protocolo oficial.</td></tr>
+      <tr><td class="k">IAD framework</td><td>Marco IAD (Ostrom)</td><td>Análisis y Desarrollo Institucional; base teórica del triángulo de reglas.</td><td>Teoría de cómo las instituciones moldean la conducta.</td></tr>
+      <tr><td class="k">Distance and scale</td><td>Distancia y escala</td><td>Cuán lejos está quien gobierna y cuántas unidades gobierna; afectan la eficacia.</td><td>Por qué lo local se gestiona mejor cerca.</td></tr>
+      <tr><td class="k">Public goods</td><td>Bienes públicos</td><td>Uno de los tres fines de las reglas; el mercado no los provee.</td><td>Saneamiento, accesibilidad, vigilancia.</td></tr>
+      <tr><td class="k">Decentralization</td><td>Descentralización</td><td>Mover la autoridad hacia abajo; puede mejorar o "recentralizar".</td><td>Autonomía local de gestión.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ====================== DOC 5 ====================== -->
+<section class="mod" id="doc5">
+  <div class="modhead">
+    <div class="modnum">05</div>
+    <div>
+      <h2>Usar la evidencia para clarificar un problema</h2>
+      <div class="modtag">Salud Pública · Lavis, Wilson, Oxman, Lewin y Fretheim, 2009 · Health Research Policy and Systems</div>
+    </div>
+  </div>
+
+  <div class="card escena">
+    <h4><span class="dot"></span>Ficha del documento</h4>
+    <dl class="ficha">
+      <dt>Título</dt><dd><i>SUPPORT Tools for evidence-informed health Policymaking (STP) 4: Using research evidence to clarify a problem</i> (Herramientas SUPPORT 4: Usar la evidencia de investigación para clarificar un problema).</dd>
+      <dt>Autores</dt><dd>John N. Lavis, Michael G. Wilson, Andrew D. Oxman, Simon Lewin y Atle Fretheim.</dd>
+      <dt>Fuente</dt><dd><i>Health Research Policy and Systems</i> 2009, 7(Supl 1):S4. Parte de la serie SUPPORT para decisores en salud.</dd>
+      <dt>Tema central</dt><dd>Cómo <b>definir y caracterizar</b> bien un problema de política sanitaria antes de buscar soluciones, usando la mejor evidencia disponible.</dd>
+      <dt>Propósito</dt><dd>Ofrecer cinco preguntas guía para que decisores y sus equipos clarifiquen un problema de forma sistemática.</dd>
+    </dl>
+  </div>
+
+  <div class="idea">💡 <b>Mapa en una frase.</b> Antes de resolver, hay que <b>definir bien el problema</b>. Cinco preguntas lo logran: ¿cuál es el problema? · ¿cómo llegó a la atención? · ¿qué indicadores lo miden? · ¿con qué se compara? · ¿cómo se enmarca para movilizar a distintos grupos? Un problema mal definido lleva a invertir recursos en la dirección equivocada.</div>
+</section>
+
+<section class="mod" id="d5-cinco" style="border-top:none;padding-top:10px;margin-top:10px">
+  <div class="modnum" style="width:auto;height:auto;padding:4px 12px;border-radius:9px;font-size:.8rem;display:inline-block">§1</div>
+  <h3 class="sub"><span class="pin">Cinco preguntas</span> Cómo clarificar un problema</h3>
+  <p>El artículo advierte que definir el problema no es un trámite: es una disputa política con consecuencias.</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"Debates and struggles over how to define a problem are a critically important part of the policymaking process. The outcome of these debates and struggles will influence whether (and, in part, how) policymakers take action to address a problem."</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"Los debates y las disputas sobre cómo definir un problema son una parte críticamente importante del proceso de formulación de políticas. El resultado de esos debates influirá en si (y, en parte, cómo) quienes deciden actúan para abordar un problema."</p></div>
+  </div>
+  <p>Las cinco preguntas guía son:</p>
+  <ul class="neo">
+    <li><b>1 · ¿Cuál es el problema?</b> Puede estar en un factor de riesgo/enfermedad, en un programa/servicio/fármaco, en los arreglos del sistema (gobernanza, financieros, de prestación) o en el <i>grado de implementación</i> de una decisión ya tomada.</li>
+    <li><b>2 · ¿Cómo llegó a la atención?</b> Por un <b>evento detonante</b> (focusing event), un <b>cambio en un indicador</b> o la <b>retroalimentación</b> de un programa en marcha. Cómo llegó influye en sus chances de ser abordado.</li>
+    <li><b>3 · ¿Qué indicadores lo miden?</b> Para dimensionar la magnitud y seguir el progreso (encuestas comunitarias, registros vitales, datos administrativos...).</li>
+    <li><b>4 · ¿Qué comparaciones caben?</b> En el tiempo dentro del país, con otros países comparables, contra metas/planes, o contra lo que esperaban actores clave.</li>
+    <li><b>5 · ¿Cómo enmarcarlo (framing)?</b> La forma de describir el problema moviliza (o no) a distintos grupos.</li>
+  </ul>
+  <div class="idea"><b>Insight clave.</b> La prevalencia o la mortalidad de una enfermedad muchas veces <mark>no son el problema, sino su manifestación</mark>: la causa real puede estar en un programa inefectivo o en los arreglos del sistema. Clarificar es un proceso <b>iterativo</b>.</div>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>Clarificar un problema es <b>razonamiento clínico puro</b>: el síntoma que consulta la persona (manifestación) no siempre es la causa. Una caída recurrente puede ser el "focusing event", pero el problema real puede estar en la fuerza, el entorno o la medicación. Definir bien el problema es tu diagnóstico diferencial antes de armar el plan.</p></div>
+  <p class="src">Fuente: Lavis et al. (2009), "Background" y "Questions to consider" (preguntas 1–5).</p>
+</section>
+
+<section class="mod" id="d5-framing" style="padding-top:10px;margin-top:10px">
+  <h3 class="sub"><span class="pin">El poder del encuadre</span> La misma realidad, distintas palabras</h3>
+  <p>La quinta pregunta —el <b>framing</b>— es la más política. El artículo muestra cómo un mismo campo se nombra distinto según el país, y cómo eso cambia qué moviliza:</p>
+  <div class="bil">
+    <div class="en"><span class="lab">Texto original (inglés)</span><p>"Canada… has framed the field… as 'population health'. In contrast, in the United States, the same field is often referred to as 'disparities in health'… In the United Kingdom, the term 'inequalities in health' is commonly used. This term seems explicitly to convey unfairness…"</p></div>
+    <div class="es"><span class="lab">Traducción al español</span><p>"Canadá… ha enmarcado el campo… como 'salud poblacional'. En cambio, en Estados Unidos, al mismo campo se le suele llamar 'disparidades en salud'… En el Reino Unido se usa comúnmente el término 'desigualdades en salud'. Este término parece transmitir explícitamente la injusticia…"</p></div>
+  </div>
+  <p>Algunos grupos responden a un enunciado <b>negativo</b> ("nuestro país tiene la mayor mortalidad infantil de la región"); otros, a un <b>propósito positivo</b> ("en cinco años alcanzaremos las metas de mortalidad infantil"). El reto es que los distintos encuadres sean <b>consistentes con el problema real</b>, no distorsiones.</p>
+  <div class="analog"><span class="lab">Analogía · terapia ocupacional / kinesiología</span><p>El encuadre es cómo presentas un caso para movilizar: a la familia le hablas de "volver a cocinar solo" (propósito positivo); al que financia, de "reducir reingresos y caídas" (riesgo). Mismo caso, distintas palabras, distinta acción —sin faltar a la verdad clínica—.</p></div>
+  <p class="src">Fuente: Lavis et al. (2009), pregunta 5 "How can a problem be framed…".</p>
+</section>
+
+<section class="mod" id="d5-hall">
+  <div class="modhead"><div class="modnum">§2</div><div><h2>Hallazgos · Doc 5</h2><div class="modtag">9 ideas centrales</div></div></div>
+  <div class="find"><div class="ftop"><div class="fnum">1</div><div class="fttl">Definir el problema es una disputa política, no un trámite</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"Debates and struggles over how to define a problem are a critically important part of the policymaking process" (Background).</dd>
+    <dt>Explicación</dt><dd>Cómo se define decide si —y cómo— se actúa.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Cómo planteas una necesidad en tu red decide si consigue recursos.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Un problema real de tu servicio está mal definido y por eso no avanza?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">2</div><div class="fttl">La manifestación no es la causa</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"such issues are the manifestation of a problem: their cause is the real problem that needs to be addressed" (Q1).</dd>
+    <dt>Explicación</dt><dd>La tasa de una enfermedad puede ser síntoma de un fallo del sistema.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>El síntoma que consulta no siempre es el problema a tratar.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué "indicador malo" en tu red es manifestación de una causa más profunda?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">3</div><div class="fttl">Los problemas llegan por tres vías</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"A focusing event; a change in an indicator; or feedback from... a current policy or programme" (Background).</dd>
+    <dt>Explicación</dt><dd>Un evento dramático, un dato que cambia o la retroalimentación operativa.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Una caída grave (evento) o una lista de espera que crece (indicador) gatillan la atención.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Por cuál de las tres vías llegó el último problema que abordaste?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">4</div><div class="fttl">El problema puede estar en los arreglos del sistema</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">Gobernanza, arreglos financieros y de prestación (Q1; taxonomía del Artículo 7 de la serie).</dd>
+    <dt>Explicación</dt><dd>Conecta con Doc 1–4: gobernanza, financiamiento y prestación como fuentes de problemas.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>A veces el problema no es clínico sino de cómo está organizado el servicio.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Tu problema es clínico, de recursos, de financiamiento o de organización?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">5</div><div class="fttl">Sin comparación, un número no dice si el problema es grande</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"implicit or explicit comparisons are what truly establish whether a problem is big or small" (Q4).</dd>
+    <dt>Explicación</dt><dd>Cuatro comparaciones: en el tiempo, entre pares, contra metas, contra lo esperado.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Un indicador aislado no basta: necesita un referente para interpretarse.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Contra qué comparas tus resultados para saber si son buenos?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">6</div><div class="fttl">El encuadre (framing) moviliza a distintos grupos</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"population health" (Canadá) vs "disparities" (EE.UU.) vs "inequalities" (RU) (Q5).</dd>
+    <dt>Explicación</dt><dd>Las palabras eligen qué actores se activan y cuánta urgencia transmiten.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Adaptar el mensaje a la familia, al equipo o a quien financia.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Cómo reformularías tu problema para movilizar a tu jefatura?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">7</div><div class="fttl">Datos desagregados revelan dónde se concentra el problema</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"Disaggregated data... by ethnicity/culture, gender or socio-economic status... particularly helpful in clarifying whether a problem is widespread or particularly pronounced in some groups" (Q3).</dd>
+    <dt>Explicación</dt><dd>El promedio esconde desigualdades; desagregar las muestra.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Mirar por grupo revela a quién no está llegando la rehabilitación.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">Si desagregaras tus datos, ¿qué grupo quedaría atrás?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">8</div><div class="fttl">Clarificar es iterativo; saltárselo sale caro</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"Problem clarification can all too easily be skipped over... failures... may mean that further resource investments... will be misguided" (Conclusion).</dd>
+    <dt>Explicación</dt><dd>Si se define mal el problema, se invierte en la dirección equivocada.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Un diagnóstico apurado lleva a un plan de tratamiento inútil.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Qué recurso se gastó en tu red por un problema mal definido?</dd></dl></div>
+  <div class="find"><div class="ftop"><div class="fnum">9</div><div class="fttl">Un evento detonante puede ser una aberración, no la regla</div></div>
+    <dl><dt>Evidencia</dt><dd class="ev">"a focusing event could... turn out to be a significant aberration rather than reflecting a widespread problem" (Q2).</dd>
+    <dt>Explicación</dt><dd>Hay que verificar que el caso llamativo represente un problema real.</dd>
+    <dt>Implicancia TO/Kine</dt><dd>Un caso dramático no siempre justifica rediseñar todo el programa.</dd>
+    <dt class="q">Pregunta</dt><dd class="q">¿Alguna decisión reciente reaccionó a un caso aislado más que a un patrón?</dd></dl></div>
+</section>
+
+<section class="mod" id="d5-conc">
+  <div class="modhead"><div class="modnum">§3</div><div><h2>Conceptos clave · Doc 5</h2><div class="modtag">Inglés → Español · definición → relevancia TO/Kine</div></div></div>
+  <div class="tw"><table>
+    <thead><tr><th>Concepto (inglés)</th><th>Español</th><th>Definición según el documento</th><th>Relevancia TO/Kine</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Problem clarification</td><td>Clarificación del problema</td><td>Definir y caracterizar un problema antes de buscar soluciones; proceso iterativo.</td><td>El "diagnóstico" antes del plan.</td></tr>
+      <tr><td class="k">Focusing event</td><td>Evento detonante</td><td>Suceso de alto perfil que pone un problema en la agenda (p. ej., muertes).</td><td>Una caída grave que dispara una revisión.</td></tr>
+      <tr><td class="k">Manifestation vs cause</td><td>Manifestación vs. causa</td><td>El indicador visible puede ser síntoma; la causa real está más abajo.</td><td>Síntoma de consulta vs. problema a tratar.</td></tr>
+      <tr><td class="k">Indicators</td><td>Indicadores</td><td>Medidas de la magnitud del problema y del progreso al abordarlo.</td><td>Medidas de resultado funcional.</td></tr>
+      <tr><td class="k">Comparisons</td><td>Comparaciones</td><td>En el tiempo, entre pares, contra metas o contra lo esperado; dan sentido al dato.</td><td>Benchmarks para interpretar resultados.</td></tr>
+      <tr><td class="k">Framing</td><td>Encuadre</td><td>Cómo se describe un problema; moviliza distinto a distintos grupos.</td><td>Cómo presentas un caso para conseguir apoyo.</td></tr>
+      <tr><td class="k">Disaggregated data</td><td>Datos desagregados</td><td>Datos por grupo (sexo, nivel socioeconómico…) que revelan desigualdades.</td><td>Ver a quién no está llegando el servicio.</td></tr>
+      <tr><td class="k">Health system arrangements</td><td>Arreglos del sistema</td><td>Gobernanza, financieros y de prestación donde puede radicar un problema.</td><td>Puente con los Doc 1–4.</td></tr>
+      <tr><td class="k">Evidence-informed policy</td><td>Política informada por evidencia</td><td>Decidir usando la mejor evidencia local y global disponible.</td><td>Práctica basada en evidencia, a nivel de sistema.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ====================== §4 RELACIÓN ====================== -->
+<section class="mod" id="relacion">
+  <div class="modhead">
+    <div class="modnum">§4</div>
+    <div>
+      <h2>Relación entre los cinco documentos</h2>
+      <div class="modtag">Cómo se conectan, complementan y refuerzan</div>
+    </div>
+  </div>
+
+  <p>Los cinco textos no son independientes: forman un recorrido que va desde <b>definir un problema</b> hasta <b>comparar sistemas</b>, pasando por <b>gobernarlos</b> y <b>evaluar su desempeño</b>.</p>
+
+  <div class="card">
+    <h4><span class="dot" style="background:var(--cy);box-shadow:0 0 12px var(--cy)"></span>Qué aporta cada uno</h4>
+    <ul class="neo">
+      <li><b>Doc 5 (Salud Pública)</b> es la <b>puerta de entrada</b>: antes de actuar, clarifica el problema. Y advierte que el problema puede estar en los arreglos del sistema —gobernanza, financiamiento, prestación—, es decir, en lo que tratan los otros cuatro.</li>
+      <li><b>Doc 2 (HSPA)</b> es el <b>paraguas</b>: ofrece el marco completo (cuatro funciones → objetivos intermedios → metas) para evaluar el desempeño. La gobernanza es una de sus cuatro funciones.</li>
+      <li><b>Doc 1 (eslabones perdidos)</b> abre la <b>gobernanza</b> mirando a los actores (triángulo de personas) y lo que hemos descuidado.</li>
+      <li><b>Doc 4 (triángulo de reglas)</b> <b>complementa</b> al Doc 1: a los actores les suma las reglas (operacionales, colectivas, constitucionales) que explican por qué la gobernanza funciona o falla.</li>
+      <li><b>Doc 3 (clasificación UE)</b> <b>aplica</b> las funciones de la OMS para comparar y agrupar sistemas: convierte el marco en una herramienta de comparación.</li>
+    </ul>
+  </div>
+
+  <div class="idea">💡 <b>El arco completo.</b> <b>Clarificar</b> el problema (Doc 5) → <b>evaluar</b> el desempeño de las funciones (Doc 2) → <b>gobernar</b> esas funciones mirando personas (Doc 1) y reglas (Doc 4) → <b>comparar y clasificar</b> para aprender entre sistemas (Doc 3). Y de vuelta: lo aprendido redefine el problema.</div>
+
+  <div class="card">
+    <h4><span class="dot" style="background:var(--vi);box-shadow:0 0 12px var(--vi)"></span>Conceptos que se repiten o se complementan</h4>
+    <div class="tw"><table>
+      <thead><tr><th>Hilo común</th><th>Dónde aparece</th><th>Cómo se conecta</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Definición de gobernanza (OMS 2007)</td><td>Doc 1 y Doc 2</td><td>Misma frase literal: "marcos estratégicos… supervisión, coaliciones, regulación, diseño, rendición de cuentas".</td></tr>
+        <tr><td class="k">Triángulo del WDR 2004 (3 actores)</td><td>Doc 1, Doc 2 y Doc 4</td><td>People–providers–policymakers; Doc 2 lo cita como "los tres P" y Doc 4 lo reinterpreta como reglas.</td></tr>
+        <tr><td class="k">Las 4 funciones de la OMS</td><td>Doc 2 y Doc 3</td><td>Doc 2 las evalúa; Doc 3 las operacionaliza para clasificar la UE.</td></tr>
+        <tr><td class="k">Formal vs. informal / poder</td><td>Doc 1 y Doc 4</td><td>Doc 1 habla de relaciones informales de poder; Doc 4, de reglas-en-uso (de facto) vs. en-forma (de jure).</td></tr>
+        <tr><td class="k">Voz y participación de la gente</td><td>Doc 1, Doc 2 y Doc 4</td><td>Eslabón perdido (1) → meta "centrado en las personas" (2) → nivel colectivo de reglas (4).</td></tr>
+        <tr><td class="k">Indicadores y comparaciones</td><td>Doc 2, Doc 3 y Doc 5</td><td>Evaluar (2), clasificar (3) y dimensionar un problema (5) dependen de medir y comparar.</td></tr>
+        <tr><td class="k">Intersectorialidad / determinantes</td><td>Doc 1, Doc 2 y Doc 5</td><td>Acción colectiva y bienes públicos (1); salud en todas las políticas (2); el problema puede estar fuera del sector (5).</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h4><span class="dot" style="background:var(--mg);box-shadow:0 0 12px var(--mg)"></span>Cómo se conecta Salud Pública con Políticas y Administración</h4>
+    <p>El Doc 5 (Salud Pública) aporta el <b>método de entrada</b> —cómo pensar un problema— que los cuatro de Políticas y Administración necesitan para no "resolver" el problema equivocado. A la inversa, los Doc 1–4 le dan al Doc 5 el <b>mapa de dónde buscar la causa</b>: en la gobernanza (1, 4), en el desempeño de las funciones (2) o en las diferencias estructurales entre sistemas (3).</p>
+  </div>
+
+  <div class="card">
+    <h4><span class="dot" style="background:var(--li);box-shadow:0 0 12px var(--li)"></span>Ideas transversales para las ciencias de la salud</h4>
+    <ul class="neo">
+      <li><b>Lo informal importa tanto como lo formal:</b> el organigrama y el protocolo no explican la práctica real (poder, reglas-en-uso).</li>
+      <li><b>Medir para decidir:</b> indicadores + comparaciones son el lenguaje común de evaluar, clasificar y clarificar.</li>
+      <li><b>La persona/comunidad como actor,</b> no como receptor pasivo: voz, participación, coproducción.</li>
+      <li><b>Pensar en sistemas:</b> un resultado depende de varias funciones y niveles que se compensan entre sí.</li>
+      <li><b>Humildad epistémica:</b> todo marco es parcial; útil como herramienta, no como verdad.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== §5 ÍNDICE MADRE ====================== -->
+<section class="mod" id="indice">
+  <div class="modhead">
+    <div class="modnum">§5</div>
+    <div>
+      <h2>Integración al índice madre</h2>
+      <div class="modtag">Propuesta provisional · no se entregó un índice madre previo</div>
+    </div>
+  </div>
+
+  <div class="trampa card">
+    <h4><span class="dot"></span>Nota</h4>
+    <p>No me entregaste un "índice madre" existente, así que esta es una <b>propuesta provisional</b>. Cuando me pases el índice real, la integro respetando su estructura y nomenclatura.</p>
+  </div>
+
+  <div class="card">
+    <h4><span class="dot" style="background:var(--cy);box-shadow:0 0 12px var(--cy)"></span>Ramo: Políticas y Administración</h4>
+    <dl class="ficha">
+      <dt>Unidad</dt><dd>Gobernanza y desempeño de los sistemas de salud.</dd>
+      <dt>Objetivo</dt><dd>Comprender cómo se gobierna y se evalúa un sistema de salud, distinguiendo actores, reglas, funciones y metas.</dd>
+      <dt>Contenidos</dt><dd>Triángulo de personas y eslabones perdidos (Doc 1) · triángulo de reglas y niveles de gobernanza (Doc 4) · marco HSPA: funciones, objetivos intermedios y metas (Doc 2) · clasificación comparada de sistemas (Doc 3).</dd>
+      <dt>Documentos</dt><dd>Doc 1 (Bigdeli 2020), Doc 2 (Papanicolas et al. 2022), Doc 3 (Ferreira et al. 2018), Doc 4 (Abimbola 2020).</dd>
+      <dt>Producto</dt><dd>Mapa del sistema de salud local (CESFAM/red) usando el triángulo + las cuatro funciones, señalando un eslabón perdido y una regla-en-uso.</dd>
+      <dt>Para TO/Kine</dt><dd>Ubicar el rol clínico dentro del sistema: a quién rendir cuentas, con qué reglas se trabaja, qué función condiciona la rehabilitación.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h4><span class="dot" style="background:var(--mg);box-shadow:0 0 12px var(--mg)"></span>Ramo: Salud Pública</h4>
+    <dl class="ficha">
+      <dt>Unidad</dt><dd>De la evidencia al problema: definir antes de resolver.</dd>
+      <dt>Objetivo</dt><dd>Clarificar un problema de salud pública usando evidencia, indicadores, comparaciones y encuadre.</dd>
+      <dt>Contenidos</dt><dd>Las cinco preguntas · vías por las que un problema llega a la agenda · manifestación vs. causa · framing (Doc 5).</dd>
+      <dt>Documento</dt><dd>Doc 5 (Lavis et al. 2009).</dd>
+      <dt>Producto</dt><dd>Ficha de clarificación de un problema local (p. ej., inasistencia a rehabilitación) con las cinco preguntas.</dd>
+      <dt>Para TO/Kine</dt><dd>Traslada el razonamiento clínico (manifestación vs. causa, diagnóstico diferencial) al nivel poblacional.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h4><span class="dot" style="background:var(--vi);box-shadow:0 0 12px var(--vi)"></span>Índice madre integrado (provisional)</h4>
+    <ul class="neo">
+      <li><b>1. Fundamentos de sistemas de salud</b> <span class="small">(nuevo)</span> — qué es un sistema, sus funciones y metas (Doc 2).</li>
+      <li><b>2. Gobernanza I: actores</b> <span class="small">(nuevo)</span> — triángulo de personas, eslabones perdidos (Doc 1).</li>
+      <li><b>3. Gobernanza II: reglas</b> <span class="small">(nuevo)</span> — triángulo de reglas, niveles, reglas-en-uso (Doc 4).</li>
+      <li><b>4. Evaluación del desempeño (HSPA)</b> <span class="small">(refuerza "medición e indicadores")</span> — funciones → objetivos → metas; resiliencia (Doc 2).</li>
+      <li><b>5. Comparación y clasificación de sistemas</b> <span class="small">(nuevo; refuerza bioestadística: factorial y clúster)</span> — tipologías, factores (Doc 3).</li>
+      <li><b>6. Clarificación de problemas de política</b> <span class="small">(nuevo, Salud Pública)</span> — cinco preguntas, framing (Doc 5).</li>
+      <li><b>Transversal P&amp;A ↔ Salud Pública:</b> indicadores y comparaciones; lo formal vs. lo informal; intersectorialidad.</li>
+      <li><b>Especialmente relevante para TO/Kine:</b> voz y participación de usuarios; determinantes y entornos (accesibilidad); razonamiento clínico aplicado a poblaciones; el rol profesional dentro del sistema.</li>
+    </ul>
+  </div>
+
+  <div class="idea">🔗 <b>Puente con el sitio de bioestadística.</b> El Doc 3 (análisis factorial y de clúster) y el Doc 2 (indicadores, mortalidad evitable, AVAD) enlazan directo con los módulos de estadística de Natalia: la unidad 5 de este índice es un buen lugar para reusar lo aprendido allí.</div>
+</section>
+
+<!-- ====================== FIDELIDAD GLOBAL ====================== -->
+<section class="mod" id="fidelidad-global">
+  <div class="modhead">
+    <div class="modnum">✓</div>
+    <div><h2>Verificación de fidelidad (global)</h2><div class="modtag">Control interno antes de entregar</div></div>
+  </div>
+  <div class="card">
+    <p>Para los cinco documentos revisé que: <b>(1)</b> cada idea importante esté anclada a una cita textual (bloques bilingües y líneas "Evidencia"); <b>(2)</b> las traducciones conserven el sentido original; y <b>(3)</b> ninguna afirmación esté inventada. Las analogías e implicancias para TO/Kinesiología son <i>interpretación pedagógica</i>, separadas de lo que cada documento afirma.</p>
+    <div class="niv">
+      <span class="n1">■ Lo que el documento afirma (citas)</span>
+      <span class="n2">■ Lo que se infiere razonablemente</span>
+      <span class="n3">■ Interpretación / aplicación TO-Kine (analogías)</span>
+    </div>
+    <p class="small">Alcance del Doc 2: por ser un libro, se trataron a fondo el marco (Cap. 1–3) y la gobernanza (Cap. 4), con síntesis fiel de las otras funciones (Cap. 5–7) y de la aplicación (Cap. 8–9). Los Doc 1, 3, 4 y 5 son artículos y se cubrieron íntegramente en sus ideas centrales.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Cinco documentos · análisis completo</b> · Doc 1 Bigdeli et al. (2020) · Doc 2 Papanicolas et al. (OMS/European Observatory, 2022) · Doc 3 Ferreira et al. (2018) · Doc 4 Abimbola (2020) · Doc 5 Lavis et al. (2009).</p>
+    <p class="small">Cuaderno de estudio para Natalia · terapia ocupacional &amp; kinesiología. Las citas se extraen directamente de los documentos entregados; las analogías e implicancias son material pedagógico, separadas de lo que cada documento afirma.</p>
+  </div>
+</footer>
+
+<script>
+/* Fondo de red neuronal — decorativo, respeta prefers-reduced-motion */
+(function(){
+  var c=document.getElementById('neuro'), x=c.getContext('2d'), N=[], raf, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){c.width=innerWidth;c.height=innerHeight;}
+  size(); addEventListener('resize',size);
+  var COLS=['#22d3ee','#a78bfa','#f472b6'];
+  for(var i=0;i<46;i++){N.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,c:COLS[i%3]});}
+  function draw(){
+    x.clearRect(0,0,c.width,c.height);
+    for(var i=0;i<N.length;i++){var a=N[i];
+      for(var j=i+1;j<N.length;j++){var b=N[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+        if(d<130){x.globalAlpha=(1-d/130)*.25;x.strokeStyle='#4a6fa5';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+    }
+    x.globalAlpha=.9;
+    for(var k=0;k<N.length;k++){var p=N[k];x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill();
+      if(!reduce){p.x+=p.vx;p.y+=p.vy; if(p.x<0||p.x>c.width)p.vx*=-1; if(p.y<0||p.y>c.height)p.vy*=-1;}}
+    x.globalAlpha=1;
+    if(!reduce) raf=requestAnimationFrame(draw);
+  }
+  draw();
+})();
+/* Barra de progreso + enlace activo */
+(function(){
+  var prog=document.getElementById('prog'), navs=document.getElementById('navs');
+  var links=[].slice.call(navs.querySelectorAll('a'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onscroll(){
+    var h=document.documentElement, st=h.scrollTop||document.body.scrollTop;
+    var max=h.scrollHeight-h.clientHeight; prog.style.width=(max>0?(st/max*100):0)+'%';
+    var idx=0;
+    for(var i=0;i<targets.length;i++){if(targets[i]&&targets[i].getBoundingClientRect().top<120)idx=i;}
+    links.forEach(function(a,i){a.classList.toggle('on',i===idx);});
+    var on=links[idx]; if(on) on.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  addEventListener('scroll',onscroll,{passive:true}); onscroll();
+})();
+</script>
+</body>
+</html>
